@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
@@ -38,7 +39,7 @@ class _SalesReturnScreenState extends State<SalesReturnScreen> {
   InvoiceFullDetail? _selectedInvoice;
   bool _loadingInvoices = true;
   bool _loadingDetail = false;
-  final Map<String, int> _selectedQuantities = {};
+  final Map<String, double> _selectedQuantities = {};
   final _reasonController = TextEditingController();
   final _notesController = TextEditingController();
 
@@ -310,7 +311,7 @@ class _InvoicePicker extends StatelessWidget {
           child: ListTile(
             title: Text(invoice.code),
             subtitle: Text(
-              '${invoice.date.year}/${invoice.date.month.toString().padLeft(2, '0')}/${invoice.date.day.toString().padLeft(2, '0')} — ${invoice.amount.toStringAsFixed(0)} ج.م',
+              '${invoice.date.year}/${invoice.date.month.toString().padLeft(2, '0')}/${invoice.date.day.toString().padLeft(2, '0')} — ${formatDecimal(invoice.amount)} ج.م',
             ),
             trailing: Text(invoice.status.label),
             onTap: () => onSelect(invoice),

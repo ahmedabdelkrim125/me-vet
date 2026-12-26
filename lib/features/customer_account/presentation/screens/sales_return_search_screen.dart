@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
@@ -153,7 +154,7 @@ class _SalesReturnSearchScreenState extends State<SalesReturnSearchScreen> {
             ),
             subtitle: Text(
               'فاتورة ${r.invoiceCode}  —  $dateLabel\n'
-              'الكمية: ${r.quantity}  —  السعر: ${r.unitPrice.toStringAsFixed(0)} ج.م',
+              'الكمية: ${formatQuantity(r.quantity)}  —  السعر: ${formatDecimal(r.unitPrice)} ج.م',
             ),
             isThreeLine: true,
             trailing: const Icon(Icons.chevron_left),

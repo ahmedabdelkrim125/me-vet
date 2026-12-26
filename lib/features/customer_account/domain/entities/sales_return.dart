@@ -1,6 +1,6 @@
 class SalesReturnItemInput {
   final String invoiceItemId;
-  final int quantity;
+  final double quantity;
 
   const SalesReturnItemInput({
     required this.invoiceItemId,

@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -7,7 +8,7 @@ import '../../domain/models/product_model.dart';
 Future<void> showAddToVehicleDialog(
   BuildContext context, {
   required ProductModel product,
-  required Future<String?> Function(int quantity, int minThreshold) onConfirm,
+  required Future<String?> Function(double quantity, int minThreshold) onConfirm,
 }) {
   return showDialog(
     context: context,
@@ -20,7 +21,7 @@ Future<void> showAddToVehicleDialog(
 
 class _AddToVehicleDialog extends StatefulWidget {
   final ProductModel product;
-  final Future<String?> Function(int quantity, int minThreshold) onConfirm;
+  final Future<String?> Function(double quantity, int minThreshold) onConfirm;
 
   const _AddToVehicleDialog({
     required this.product,
@@ -54,7 +55,7 @@ class _AddToVehicleDialogState extends State<_AddToVehicleDialog> {
   }
 
   Future<void> _submit() async {
-    final quantity = int.tryParse(_quantityController.text) ?? 0;
+    final quantity = parseDecimal(_quantityController.text) ?? 0;
     final threshold = int.tryParse(_thresholdController.text) ??
         widget.product.minStockThreshold;
 
@@ -131,7 +132,9 @@ class _AddToVehicleDialogState extends State<_AddToVehicleDialog> {
             SizedBox(height: 6.h),
             TextField(
               controller: _quantityController,
-              keyboardType: TextInputType.number,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: const [DecimalInputFormatter()],
               textAlign: TextAlign.center,
               style: AppTextStyles.cairoMedium16.copyWith(
                 color: colors.text,

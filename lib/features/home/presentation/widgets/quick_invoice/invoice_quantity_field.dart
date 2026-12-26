@@ -1,12 +1,12 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
 import 'package:mivet_app/core/utils/responsive_extension.dart';
 
 class InvoiceQuantityField extends StatefulWidget {
-  final int quantity;
-  final ValueChanged<int> onQuantityChanged;
+  final double quantity;
+  final ValueChanged<double> onQuantityChanged;
 
   const InvoiceQuantityField({
     super.key,
@@ -24,15 +24,15 @@ class _QuantityFieldState extends State<InvoiceQuantityField> {
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(text: '${widget.quantity}');
+    _controller = TextEditingController(text: formatQuantity(widget.quantity));
   }
 
   @override
   void didUpdateWidget(covariant InvoiceQuantityField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final parsed = int.tryParse(_controller.text);
+    final parsed = parseDecimal(_controller.text);
     if (parsed != widget.quantity) {
-      _controller.text = '${widget.quantity}';
+      _controller.text = formatQuantity(widget.quantity);
     }
   }
 
@@ -57,13 +57,13 @@ class _QuantityFieldState extends State<InvoiceQuantityField> {
       alignment: Alignment.center,
       child: TextField(
         controller: _controller,
-        keyboardType: TextInputType.number,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textAlign: TextAlign.center,
         textAlignVertical: TextAlignVertical.center,
         style: AppTextStyles.cairoMedium16
             .copyWith(color: colors.text, fontSize: 12.sp),
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+        inputFormatters: const [
+          DecimalInputFormatter(),
         ],
         decoration: const InputDecoration(
           isDense: true,
@@ -71,8 +71,8 @@ class _QuantityFieldState extends State<InvoiceQuantityField> {
           contentPadding: EdgeInsets.zero,
         ),
         onChanged: (value) {
-          final qty = int.tryParse(value.trim());
-          if (qty != null && qty >= 0) {
+          final qty = parseDecimal(value);
+          if (qty != null && qty > 0) {
             widget.onQuantityChanged(qty);
           }
         },

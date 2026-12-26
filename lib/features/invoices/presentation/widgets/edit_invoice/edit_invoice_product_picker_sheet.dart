@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -7,7 +8,7 @@ import 'package:mivet_app/features/invoices/domain/invoice_draft.dart';
 
 class EditInvoiceProductPickerSheet extends StatefulWidget {
   final List<ProductModel> products;
-  final Map<String, int> stockByProductId;
+  final Map<String, double> stockByProductId;
   final List<InvoiceItemDraft> existingItems;
   final Map<String, CustomerProductPrice> customerPrices;
 
@@ -94,7 +95,7 @@ class _EditInvoiceProductPickerSheetState
                         onTap: () => Navigator.pop(context, product),
                         title: Text(product.name),
                         subtitle: Text(
-                          '$priceLabel\nالمتاح في العربية: ${widget.stockByProductId[product.id] ?? 0}',
+                          '$priceLabel\nالمتاح في العربية: ${formatQuantity(widget.stockByProductId[product.id] ?? 0)}',
                         ),
                         trailing: Icon(
                           added

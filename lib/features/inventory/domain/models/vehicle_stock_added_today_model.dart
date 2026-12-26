@@ -1,8 +1,8 @@
 class VehicleStockAddedTodayModel {
   final String productName;
   final String category;
-  final int quantityAdded;
-  final int currentQuantity;
+  final double quantityAdded;
+  final double currentQuantity;
   final DateTime addedAt;
 
   const VehicleStockAddedTodayModel({
@@ -17,8 +17,8 @@ class VehicleStockAddedTodayModel {
     return VehicleStockAddedTodayModel(
       productName: (map['product_name'] as String?) ?? '',
       category: (map['category'] as String?) ?? '',
-      quantityAdded: (map['quantity_added'] as num?)?.toInt() ?? 0,
-      currentQuantity: (map['current_quantity'] as num?)?.toInt() ?? 0,
+      quantityAdded: (map['quantity_added'] as num?)?.toDouble() ?? 0,
+      currentQuantity: (map['current_quantity'] as num?)?.toDouble() ?? 0,
       addedAt: map['added_at'] == null
           ? DateTime.now()
           : DateTime.parse(map['added_at'] as String).toLocal(),

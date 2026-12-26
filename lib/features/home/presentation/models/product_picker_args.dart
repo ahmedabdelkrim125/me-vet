@@ -6,7 +6,7 @@ class ProductPickerArgs {
   final List<InvoiceLineItemModel> existing;
   final List<ProductModel> products;
   final Map<String, CustomerProductPrice> customerPrices;
-  final Map<String, int> stockByProductId;
+  final Map<String, double> stockByProductId;
 
   const ProductPickerArgs({
     required this.existing,

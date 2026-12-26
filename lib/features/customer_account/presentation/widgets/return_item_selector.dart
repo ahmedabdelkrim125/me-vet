@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -8,9 +9,9 @@ import 'package:mivet_app/features/invoices/data/invoices_repository.dart';
 
 class ReturnItemSelector extends StatefulWidget {
   final InvoiceItemRow item;
-  final int quantity;
-  final int returnedQuantity;
-  final ValueChanged<int> onChanged;
+  final double quantity;
+  final double returnedQuantity;
+  final ValueChanged<double> onChanged;
 
   const ReturnItemSelector({
     super.key,
@@ -28,12 +29,13 @@ class _ReturnItemSelectorState extends State<ReturnItemSelector> {
   late final TextEditingController _controller;
   late final FocusNode _focusNode;
 
-  int get _remaining => widget.item.quantity - widget.returnedQuantity;
+  double get _remaining =>
+      roundQuantity(widget.item.quantity - widget.returnedQuantity);
 
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(text: '${widget.quantity}');
+    _controller = TextEditingController(text: formatQuantity(widget.quantity));
     _focusNode = FocusNode()..addListener(_onFocusChange);
   }
 
@@ -56,7 +58,7 @@ class _ReturnItemSelectorState extends State<ReturnItemSelector> {
       _controller.selection =
           TextSelection(baseOffset: 0, extentOffset: _controller.text.length);
     } else if (_controller.text.isEmpty) {
-      _setText('${widget.quantity}');
+      _setText(formatQuantity(widget.quantity));
     }
   }
 
@@ -73,15 +75,15 @@ class _ReturnItemSelectorState extends State<ReturnItemSelector> {
         widget.quantity == 0) {
       return;
     }
-    final text = '${widget.quantity}';
-    if (_controller.text != text) _setText(text);
+    if (parseDecimal(_controller.text) == widget.quantity) return;
+    _setText(formatQuantity(widget.quantity));
   }
 
   void _onTyped(String value) {
-    final parsed = int.tryParse(value) ?? 0;
-    final max = _remaining < 0 ? 0 : _remaining;
+    final parsed = parseDecimal(value) ?? 0;
+    final max = _remaining < 0 ? 0.0 : _remaining;
     final clamped = parsed > max ? max : parsed;
-    if (clamped != parsed) _setText('$clamped');
+    if (clamped != parsed) _setText(formatQuantity(clamped));
     if (clamped != widget.quantity) widget.onChanged(clamped);
   }
 
@@ -121,12 +123,12 @@ class _ReturnItemSelectorState extends State<ReturnItemSelector> {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'المباع: ${item.quantity} — السعر: ${item.unitPrice.toStringAsFixed(0)} ج.م',
+                  'المباع: ${formatQuantity(item.quantity)} — السعر: ${formatDecimal(item.unitPrice)} ج.م',
                   style: AppTextStyles.almaraiRegular14
                       .copyWith(color: colors.textMuted, fontSize: 10.sp),
                 ),
                 Text(
-                  'مرتجع سابقاً: ${widget.returnedQuantity} — المتاح: $remainingQuantity',
+                  'مرتجع سابقاً: ${formatQuantity(widget.returnedQuantity)} — المتاح: ${formatQuantity(remainingQuantity)}',
                   style: AppTextStyles.almaraiRegular14.copyWith(
                       color: remainingQuantity > 0
                           ? colors.primary
@@ -147,7 +149,8 @@ class _ReturnItemSelectorState extends State<ReturnItemSelector> {
           ),
           IconButton(
             onPressed: (!isFullyReturned && quantity > 0)
-                ? () => widget.onChanged(quantity - 1)
+                ? () => widget.onChanged(
+                    quantity > 1 ? roundQuantity(quantity - 1) : 0)
                 : null,
             color: iconColor,
             disabledColor: disabledIconColor,
@@ -159,11 +162,12 @@ class _ReturnItemSelectorState extends State<ReturnItemSelector> {
               controller: _controller,
               focusNode: _focusNode,
               enabled: !isFullyReturned,
-              keyboardType: TextInputType.number,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
               textAlign: TextAlign.center,
               inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(6),
+                const DecimalInputFormatter(),
+                LengthLimitingTextInputFormatter(12),
               ],
               onChanged: _onTyped,
               style: AppTextStyles.cairoMedium16.copyWith(
@@ -196,7 +200,9 @@ class _ReturnItemSelectorState extends State<ReturnItemSelector> {
           ),
           IconButton(
             onPressed: (!isFullyReturned && quantity < remainingQuantity)
-                ? () => widget.onChanged(quantity + 1)
+                ? () => widget.onChanged(quantity + 1 > remainingQuantity
+                    ? remainingQuantity
+                    : roundQuantity(quantity + 1))
                 : null,
             color: iconColor,
             disabledColor: disabledIconColor,

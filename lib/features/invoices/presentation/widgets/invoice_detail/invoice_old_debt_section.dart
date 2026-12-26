@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -39,12 +40,12 @@ class InvoiceOldDebtSection extends StatelessWidget {
             for (final line in lines)
               InvoiceInfoRow(
                 label: line.invoiceCode ?? 'رصيد سابق',
-                value: '${line.amount.toStringAsFixed(0)} ج.م',
+                value: '${formatDecimal(line.amount)} ج.م',
               ),
             InvoiceInfoRow(
               label: 'إجمالي التحصيل مع الفاتورة',
               value:
-                  '${(detail.paidNow + oldDebtTotal).toStringAsFixed(0)} ج.م',
+                  '${formatDecimal((detail.paidNow + oldDebtTotal))} ج.م',
               highlight: true,
             ),
           ],

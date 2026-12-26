@@ -10,7 +10,7 @@ class InvoiceItemRow {
   final String? productId;
   final String productName;
   final double unitPrice;
-  final int quantity;
+  final double quantity;
   final double lineTotal;
 
   const InvoiceItemRow({
@@ -319,7 +319,7 @@ class InvoicesRepository {
       final map = row as Map<String, dynamic>;
       final invoice = map['invoices'];
       if (invoice is! Map) continue;
-      final quantity = (map['quantity'] as num).toInt();
+      final quantity = (map['quantity'] as num).toDouble();
       results.add(
         InvoiceProductSearchResult(
           invoiceItemId: map['id'] as String,
@@ -440,7 +440,7 @@ class InvoicesRepository {
         productId: item['product_id'] as String?,
         productName: item['product_name'] as String? ?? '',
         unitPrice: (item['unit_price'] as num).toDouble(),
-        quantity: (item['quantity'] as num).toInt(),
+        quantity: (item['quantity'] as num).toDouble(),
         lineTotal: (item['line_total'] as num).toDouble(),
       );
     }).toList();

@@ -1,3 +1,5 @@
+import 'package:mivet_app/features/home/presentation/widgets/quick_invoice/invoice_quantity_field.dart';
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -99,7 +101,7 @@ class ProductPickerRow extends StatelessWidget {
                     Text(
                       outOfStock
                           ? 'غير متاح في مخزون العربية'
-                          : 'المتاح بالعربية: $available',
+                          : 'المتاح بالعربية: ${formatQuantity(available)}',
                       style: AppTextStyles.almaraiRegular14.copyWith(
                         color: outOfStock
                             ? colors.statusNotReached
@@ -145,12 +147,11 @@ class ProductPickerRow extends StatelessWidget {
                     InvoiceStepButton(
                         icon: Icons.remove_rounded,
                         onTap: () => cubit.setQuantity(p, qty - 1)),
-                    Container(
-                      width: 28.w,
-                      alignment: Alignment.center,
-                      child: Text('$qty',
-                          style: AppTextStyles.cairoMedium16
-                              .copyWith(color: colors.text, fontSize: 12.sp)),
+                    InvoiceQuantityField(
+                      key: ValueKey(p.id),
+                      quantity: qty,
+                      onQuantityChanged: (value) =>
+                          cubit.setQuantity(p, value),
                     ),
                     InvoiceStepButton(
                       icon: Icons.add_rounded,

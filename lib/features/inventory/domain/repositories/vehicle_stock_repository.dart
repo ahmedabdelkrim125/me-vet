@@ -18,7 +18,7 @@ abstract class VehicleStockRepository {
   Future<void> loadToVehicle({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required int minThreshold,
     String? note,
   });
@@ -26,7 +26,7 @@ abstract class VehicleStockRepository {
   Future<void> deductFromVehicle({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required String referenceId,
     String? note,
   });
@@ -34,21 +34,21 @@ abstract class VehicleStockRepository {
   Future<void> returnToVehicle({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required String referenceId,
     String? note,
   });
 
   Future<void> returnToWarehouse({
     required String vehicleId,
-    required Map<String, int> quantities,
+    required Map<String, double> quantities,
     String? note,
   });
 
   Future<void> updateVehicleStockQuantity({
     required String vehicleId,
     required String productId,
-    required int newQuantity,
+    required double newQuantity,
     String? note,
   });
 

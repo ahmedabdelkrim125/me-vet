@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -39,7 +40,7 @@ class InvoiceItemTile extends StatelessWidget {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  '${item.quantity} × ${item.unitPrice.toStringAsFixed(0)} ج.م',
+                  '${formatQuantity(item.quantity)} × ${formatDecimal(item.unitPrice)} ج.م',
                   style: AppTextStyles.almaraiRegular14.copyWith(
                     color: colors.textMuted,
                     fontSize: 10.sp,
@@ -49,7 +50,7 @@ class InvoiceItemTile extends StatelessWidget {
             ),
           ),
           Text(
-            '${item.lineTotal.toStringAsFixed(0)} ج.م',
+            '${formatDecimal(item.lineTotal)} ج.م',
             style: AppTextStyles.cairoBold18.copyWith(
               color: colors.primary,
               fontSize: 13.sp,

@@ -213,7 +213,7 @@ class CustomerAccountRepositoryImpl implements CustomerAccountRepository {
   }
 
   @override
-  Future<Map<String, int>> getReturnedQuantities({
+  Future<Map<String, double>> getReturnedQuantities({
     required String invoiceId,
   }) async {
     return _remote.getReturnedQuantities(

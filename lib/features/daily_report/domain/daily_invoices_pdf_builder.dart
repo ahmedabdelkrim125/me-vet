@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'dart:isolate';
 import 'dart:typed_data';
 import 'package:flutter/services.dart' show rootBundle;
@@ -12,7 +13,7 @@ class DailyInvoicePdfEntry {
   final String invoiceCode;
   final String customerName;
   final DateTime date;
-  final List<({String name, int quantity, double price, double total})> items;
+  final List<({String name, double quantity, double price, double total})> items;
   final double total;
   final String status;
   final InvoicePdfData summary;
@@ -262,14 +263,15 @@ class DailyInvoicesPdfBuilder {
     pw.Font boldFont,
     pw.Font regularFont,
   ) {
-    final headers = ['الإجمالي', 'السعر', 'العدد', 'الصنف'];
+    final headers = ['الإجمالي', 'السعر', 'العدد', 'الصنف', 'م'];
     final rows = [
-      for (final item in entry.items)
+      for (final (index, item) in entry.items.indexed)
         [
           _formatAmount(item.total),
           _formatAmount(item.price),
-          '${item.quantity}',
+          formatQuantity(item.quantity),
           item.name,
+          '${index + 1}',
         ],
     ];
 
@@ -300,7 +302,20 @@ class DailyInvoicesPdfBuilder {
           pw.SizedBox(height: 6),
         ],
       ),
-      _buildTable(null, headers, rows, boldFont, regularFont),
+      _buildTable(
+        null,
+        headers,
+        rows,
+        boldFont,
+        regularFont,
+        columnWidths: const {
+          0: pw.FlexColumnWidth(1.4),
+          1: pw.FlexColumnWidth(1.2),
+          2: pw.FlexColumnWidth(1),
+          3: pw.FlexColumnWidth(3.4),
+          4: pw.FlexColumnWidth(0.6),
+        },
+      ),
       pw.SizedBox(height: 12),
       InvoicePdfBuilder.buildSummarySection(
         entry.summary,
@@ -318,9 +333,11 @@ class DailyInvoicesPdfBuilder {
     List<String> headers,
     List<List<String>> rows,
     pw.Font boldFont,
-    pw.Font regularFont,
-  ) {
+    pw.Font regularFont, {
+    Map<int, pw.TableColumnWidth>? columnWidths,
+  }) {
     final table = pw.Table(
+      columnWidths: columnWidths,
       border: pw.TableBorder.all(color: _border, width: 0.6),
       children: [
         pw.TableRow(
@@ -368,14 +385,15 @@ class DailyInvoicesPdfBuilder {
   }
 
   static String _formatAmount(double value) {
-    final whole = value.abs().truncate();
-    final digits = whole.toString();
+    final parts = formatDecimal(value.abs()).split('.');
+    final digits = parts.first;
     final buffer = StringBuffer();
     for (int i = 0; i < digits.length; i++) {
       if (i != 0 && (digits.length - i) % 3 == 0) buffer.write(',');
       buffer.write(digits[i]);
     }
-    return (value < 0 ? '-' : '') + buffer.toString();
+    if (parts.length > 1) buffer.write('.${parts[1]}');
+    return '${value < 0 ? '-' : ''}$buffer';
   }
 
   static String _formatDate(DateTime date) =>

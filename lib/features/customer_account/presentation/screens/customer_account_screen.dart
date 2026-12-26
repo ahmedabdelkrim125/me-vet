@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -229,7 +230,7 @@ class _ActionsBar extends StatelessWidget {
             onPressed: () => _refund(context, cubit),
             icon: const Icon(Icons.payments_outlined, size: 18),
             label: Text(
-                'رد رصيد للعميل (${balance.abs().toStringAsFixed(0)} ج.م)'),
+                'رد رصيد للعميل (${formatDecimal(balance.abs())} ج.م)'),
           ),
         ),
       ],

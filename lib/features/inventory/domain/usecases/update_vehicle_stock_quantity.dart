@@ -8,7 +8,7 @@ class UpdateVehicleStockQuantity {
   Future<void> call({
     required String vehicleId,
     required String productId,
-    required int newQuantity,
+    required double newQuantity,
     String? note,
   }) {
     return repository.updateVehicleStockQuantity(

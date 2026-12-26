@@ -3,7 +3,7 @@ import 'package:mivet_app/features/inventory/domain/models/product_model.dart';
 
 class HistoricalInvoiceLine {
   final ProductModel product;
-  final int quantity;
+  final double quantity;
   final double unitPrice;
 
   const HistoricalInvoiceLine({
@@ -14,7 +14,7 @@ class HistoricalInvoiceLine {
 
   double get total => quantity * unitPrice;
 
-  HistoricalInvoiceLine copyWith({int? quantity, double? unitPrice}) {
+  HistoricalInvoiceLine copyWith({double? quantity, double? unitPrice}) {
     return HistoricalInvoiceLine(
       product: product,
       quantity: quantity ?? this.quantity,

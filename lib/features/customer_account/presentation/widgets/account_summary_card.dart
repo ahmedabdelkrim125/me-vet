@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -44,7 +45,7 @@ class AccountSummaryCard extends StatelessWidget {
               style: AppTextStyles.cairoBold18
                   .copyWith(color: colors.text, fontSize: 15.sp)),
           SizedBox(height: 10.h),
-          Text('${balance.abs().toStringAsFixed(0)} ج.م',
+          Text('${formatDecimal(balance.abs())} ج.م',
               style: AppTextStyles.cairoBold18
                   .copyWith(color: statusColor, fontSize: 24.sp)),
           SizedBox(height: 4.h),

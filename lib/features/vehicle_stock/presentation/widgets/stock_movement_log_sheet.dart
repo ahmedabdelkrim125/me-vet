@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -105,7 +106,9 @@ class _MovementRow extends StatelessWidget {
             : Icons.local_shipping_outlined;
 
     final signed = movement.signedQuantity;
-    final quantityLabel = signed > 0 ? '+$signed' : '$signed';
+    final quantityLabel = signed > 0
+        ? '+${formatQuantity(signed)}'
+        : formatQuantity(signed);
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),

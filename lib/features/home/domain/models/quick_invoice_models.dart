@@ -32,7 +32,7 @@ class InvoiceProductModel {
 
 class InvoiceLineItemModel {
   final InvoiceProductModel product;
-  int quantity;
+  double quantity;
   double unitPrice;
   final double? previousCustomerPrice;
 

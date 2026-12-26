@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
@@ -193,7 +194,7 @@ class _DailyInvoicesView extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '${invoice.amount.toStringAsFixed(0)} ج.م',
+                        '${formatDecimal(invoice.amount)} ج.م',
                         style: AppTextStyles.cairoBold18.copyWith(
                             fontSize: 13.sp, color: AppColors.primaryGreen),
                       ),

@@ -1,8 +1,8 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 class EditQuantityDialog extends StatefulWidget {
-  final int quantity;
+  final double quantity;
 
   const EditQuantityDialog({super.key, required this.quantity});
 
@@ -12,7 +12,7 @@ class EditQuantityDialog extends StatefulWidget {
 
 class _EditQuantityDialogState extends State<EditQuantityDialog> {
   late final TextEditingController _controller =
-      TextEditingController(text: '${widget.quantity}');
+      TextEditingController(text: formatQuantity(widget.quantity));
 
   @override
   void dispose() {
@@ -21,7 +21,7 @@ class _EditQuantityDialogState extends State<EditQuantityDialog> {
   }
 
   void _confirm() {
-    final parsed = int.tryParse(_controller.text);
+    final parsed = parseDecimal(_controller.text);
     if (parsed == null || parsed <= 0) return;
     Navigator.pop(context, parsed);
   }
@@ -33,8 +33,8 @@ class _EditQuantityDialogState extends State<EditQuantityDialog> {
       content: TextField(
         controller: _controller,
         autofocus: true,
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: const [DecimalInputFormatter()],
         decoration: const InputDecoration(labelText: 'الكمية الجديدة'),
       ),
       actions: [

@@ -3,7 +3,7 @@ import 'package:mivet_app/features/inventory/presentation/cubit/vehicle_stock_st
 
 class VehicleStockInfo {
   final bool known;
-  final Map<String, int> quantities;
+  final Map<String, double> quantities;
   final List<ProductModel> products;
   final String? errorMessage;
 
@@ -30,10 +30,10 @@ class VehicleStockInfo {
       );
     }
 
-    final quantities = <String, int>{};
+    final quantities = <String, double>{};
     final products = <ProductModel>[];
     for (final stock in state.vehicleStock) {
-      final quantity = stock.quantity > 0 ? stock.quantity : 0;
+      final quantity = stock.quantity > 0 ? stock.quantity : 0.0;
       quantities[stock.productId] = quantity;
       final product = stock.product;
       if (quantity > 0 && product != null && !product.isDeleted) {
@@ -47,5 +47,5 @@ class VehicleStockInfo {
     );
   }
 
-  int availableFor(String productId) => quantities[productId] ?? 0;
+  double availableFor(String productId) => quantities[productId] ?? 0;
 }

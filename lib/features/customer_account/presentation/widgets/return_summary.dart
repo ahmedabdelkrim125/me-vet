@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -24,7 +25,7 @@ class ReturnSummary extends StatelessWidget {
               style: AppTextStyles.almaraiRegular14
                   .copyWith(color: colors.textMuted, fontSize: 12.sp)),
           const Spacer(),
-          Text('${total.toStringAsFixed(0)} ج.م',
+          Text('${formatDecimal(total)} ج.م',
               style: AppTextStyles.cairoBold18
                   .copyWith(color: colors.primary, fontSize: 15.sp)),
         ],

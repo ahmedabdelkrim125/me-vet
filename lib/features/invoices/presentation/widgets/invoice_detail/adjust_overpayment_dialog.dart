@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -19,7 +20,7 @@ class AdjustOverpaymentDialog extends StatefulWidget {
 
 class _AdjustOverpaymentDialogState extends State<AdjustOverpaymentDialog> {
   late final TextEditingController _controller = TextEditingController(
-    text: widget.total.toStringAsFixed(0),
+    text: formatDecimal(widget.total),
   );
 
   @override
@@ -48,9 +49,9 @@ class _AdjustOverpaymentDialogState extends State<AdjustOverpaymentDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('إجمالي الفاتورة: ${total.toStringAsFixed(0)} ج.م'),
+              Text('إجمالي الفاتورة: ${formatDecimal(total)} ج.م'),
               const SizedBox(height: 4),
-              Text('المدفوع حاليًا: ${paid.toStringAsFixed(0)} ج.م'),
+              Text('المدفوع حاليًا: ${formatDecimal(paid)} ج.م'),
               const SizedBox(height: 12),
               TextField(
                 controller: _controller,
@@ -74,7 +75,7 @@ class _AdjustOverpaymentDialogState extends State<AdjustOverpaymentDialog> {
               const SizedBox(height: 12),
               if (valid)
                 Text(
-                  '${excess.toStringAsFixed(0)} ج.م هيفضلوا رصيد دائن للعميل، يقدر ياخد بيهم منتجات في فواتير جاية أو يتردوله.',
+                  '${formatDecimal(excess)} ج.م هيفضلوا رصيد دائن للعميل، يقدر ياخد بيهم منتجات في فواتير جاية أو يتردوله.',
                   style: TextStyle(
                     fontSize: 12,
                     color: context.colors.textMuted,

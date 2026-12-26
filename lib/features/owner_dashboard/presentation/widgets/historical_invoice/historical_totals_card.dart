@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -55,10 +56,10 @@ class HistoricalTotalsCard extends StatelessWidget {
       child: Column(
         children: [
           _row(context, 'الإجمالي قبل الخصم',
-              '${subtotal.toStringAsFixed(0)} ج.م'),
-          _row(context, 'الخصم', '${discountAmount.toStringAsFixed(0)} ج.م'),
+              '${formatDecimal(subtotal)} ج.م'),
+          _row(context, 'الخصم', '${formatDecimal(discountAmount)} ج.م'),
           const Divider(),
-          _row(context, 'الإجمالي النهائي', '${total.toStringAsFixed(0)} ج.م',
+          _row(context, 'الإجمالي النهائي', '${formatDecimal(total)} ج.م',
               bold: true),
         ],
       ),

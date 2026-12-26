@@ -63,7 +63,7 @@ class HistoricalInvoiceCubit extends Cubit<HistoricalInvoiceState> {
   bool hasProduct(ProductModel product) =>
       state.lines.any((line) => line.product.id == product.id);
 
-  void addLine(ProductModel product, int quantity, double unitPrice) {
+  void addLine(ProductModel product, double quantity, double unitPrice) {
     emit(state.copyWith(
       lines: [
         ...state.lines,
@@ -76,7 +76,7 @@ class HistoricalInvoiceCubit extends Cubit<HistoricalInvoiceState> {
     ));
   }
 
-  void updateLine(HistoricalInvoiceLine line, int quantity, double unitPrice) {
+  void updateLine(HistoricalInvoiceLine line, double quantity, double unitPrice) {
     final lines = List<HistoricalInvoiceLine>.of(state.lines);
     final index = lines.indexOf(line);
     if (index == -1) return;

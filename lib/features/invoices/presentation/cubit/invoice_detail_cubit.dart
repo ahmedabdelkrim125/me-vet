@@ -1,4 +1,3 @@
-import 'package:mivet_app/features/customer_account/data/repositories/sales_returns_repository.dart';
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/features/customer_account/domain/entities/payment_method.dart';
@@ -31,8 +30,7 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
       if (isClosed) return;
       final summary = await _resolveAccountSummary(detail.id);
       if (isClosed) return;
-      final returns =
-          await SalesReturnsRepository.instance.getForInvoice(detail.id);
+      final returns = await _pdfDataService.fetchReturns(detail.id);
       if (isClosed) return;
       emit(state.copyWith(
         returns: returns,

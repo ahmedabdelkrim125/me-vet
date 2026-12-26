@@ -270,7 +270,7 @@ class CustomerAccountRemoteDataSource {
     return result as Map<String, dynamic>;
   }
 
-  Future<Map<String, int>> getReturnedQuantities({
+  Future<Map<String, double>> getReturnedQuantities({
     required String invoiceId,
   }) async {
     final result = await _client
@@ -278,7 +278,7 @@ class CustomerAccountRemoteDataSource {
         .select('id, sales_return_items(invoice_item_id, quantity)')
         .eq('invoice_id', invoiceId);
 
-    final returnedQuantities = <String, int>{};
+    final returnedQuantities = <String, double>{};
 
     for (final row in result as List<dynamic>) {
       final items = row['sales_return_items'] as List<dynamic>?;
@@ -287,7 +287,7 @@ class CustomerAccountRemoteDataSource {
 
       for (final item in items) {
         final itemId = item['invoice_item_id'] as String;
-        final quantity = (item['quantity'] as num).toInt();
+        final quantity = (item['quantity'] as num).toDouble();
 
         returnedQuantities[itemId] =
             (returnedQuantities[itemId] ?? 0) + quantity;

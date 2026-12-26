@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -206,11 +207,11 @@ class _ProductDetailSheetState extends State<ProductDetailSheet> {
               _DetailRow(
                   icon: Icons.sell_outlined,
                   label: 'سعر التجزئة',
-                  value: '${product.retailPrice.toStringAsFixed(0)} ج.م'),
+                  value: '${formatDecimal(product.retailPrice)} ج.م'),
               _DetailRow(
                   icon: Icons.sell_outlined,
                   label: 'سعر الجملة',
-                  value: '${product.wholesalePrice.toStringAsFixed(0)} ج.م'),
+                  value: '${formatDecimal(product.wholesalePrice)} ج.م'),
               _DetailRow(
                   icon: Icons.warning_amber_rounded,
                   label: 'الحد الأدنى للمخزون',

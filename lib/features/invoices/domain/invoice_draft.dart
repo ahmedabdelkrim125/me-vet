@@ -24,7 +24,7 @@ class InvoiceItemDraft {
   final String? invoiceItemId;
   final String? productId;
   final ProductModel product;
-  int quantity;
+  double quantity;
   double unitPrice;
   final double? previousCustomerPrice;
 

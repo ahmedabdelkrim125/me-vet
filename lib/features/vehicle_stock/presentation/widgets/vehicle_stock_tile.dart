@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -98,7 +99,7 @@ class VehicleStockTile extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('${stock.quantity}',
+                      Text(formatQuantity(stock.quantity),
                           style: AppTextStyles.cairoBold18
                               .copyWith(color: statusColor, fontSize: 16.sp)),
                       Text('الحد ${stock.minThreshold}',

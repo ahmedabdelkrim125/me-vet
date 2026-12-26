@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -37,13 +38,13 @@ class CustomerFinancialInfoCard extends StatelessWidget {
               Expanded(
                 child: InfoTile(
                   label: 'المديونية الحالية',
-                  value: '${customer.currentBalance.toStringAsFixed(0)} ج.م',
+                  value: '${formatDecimal(customer.currentBalance)} ج.م',
                 ),
               ),
               Expanded(
                 child: InfoTile(
                   label: 'حد الائتمان',
-                  value: '${customer.creditLimit.toStringAsFixed(0)} ج.م',
+                  value: '${formatDecimal(customer.creditLimit)} ج.م',
                 ),
               ),
             ],
@@ -64,7 +65,7 @@ class CustomerFinancialInfoCard extends StatelessWidget {
                   label: 'متوسط الطلب',
                   value: detail.averageOrder == 0
                       ? '—'
-                      : '${detail.averageOrder.toStringAsFixed(0)} ج.م',
+                      : '${formatDecimal(detail.averageOrder)} ج.م',
                 ),
               ),
             ],

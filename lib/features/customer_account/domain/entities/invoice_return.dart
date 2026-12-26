@@ -1,6 +1,6 @@
 class InvoiceReturnLine {
   final String productName;
-  final int quantity;
+  final double quantity;
   final double unitPrice;
   final double total;
 
@@ -14,7 +14,7 @@ class InvoiceReturnLine {
   factory InvoiceReturnLine.fromJson(Map<String, dynamic> json) {
     return InvoiceReturnLine(
       productName: json['product_name'] as String? ?? '',
-      quantity: (json['quantity'] as num).toInt(),
+      quantity: (json['quantity'] as num).toDouble(),
       unitPrice: (json['unit_price'] as num).toDouble(),
       total: (json['line_total'] as num).toDouble(),
     );

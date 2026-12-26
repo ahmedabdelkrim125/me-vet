@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
@@ -151,7 +152,7 @@ class _AdminCustomersScreenState extends State<AdminCustomersScreen> {
                                 ),
                                 trailing: hasDebt
                                     ? Text(
-                                        '${c.currentBalance.toStringAsFixed(0)} ج.م',
+                                        '${formatDecimal(c.currentBalance)} ج.م',
                                         style: TextStyle(
                                           color: AppColors.statusNotReached,
                                           fontWeight: FontWeight.bold,

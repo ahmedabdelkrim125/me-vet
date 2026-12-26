@@ -50,7 +50,7 @@ class VehicleStockRepositoryImpl implements VehicleStockRepository {
   Future<void> loadToVehicle({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required int minThreshold,
     String? note,
   }) {
@@ -67,7 +67,7 @@ class VehicleStockRepositoryImpl implements VehicleStockRepository {
   Future<void> deductFromVehicle({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required String referenceId,
     String? note,
   }) {
@@ -83,7 +83,7 @@ class VehicleStockRepositoryImpl implements VehicleStockRepository {
   @override
   Future<void> returnToWarehouse({
     required String vehicleId,
-    required Map<String, int> quantities,
+    required Map<String, double> quantities,
     String? note,
   }) {
     return remoteDataSource.returnToWarehouse(
@@ -100,7 +100,7 @@ class VehicleStockRepositoryImpl implements VehicleStockRepository {
   Future<void> returnToVehicle({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required String referenceId,
     String? note,
   }) {
@@ -117,7 +117,7 @@ class VehicleStockRepositoryImpl implements VehicleStockRepository {
   Future<void> updateVehicleStockQuantity({
     required String vehicleId,
     required String productId,
-    required int newQuantity,
+    required double newQuantity,
     String? note,
   }) {
     return remoteDataSource.updateVehicleStockQuantity(

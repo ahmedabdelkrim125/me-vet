@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
@@ -97,7 +98,7 @@ class _RepPerformanceScreenState extends State<RepPerformanceScreen> {
                             '${stats.customersWithInvoices}'),
                         _Stat('عدد الفواتير', '${stats.invoiceCount}'),
                         _Stat('إجمالي المبيعات', _money(stats.totalSales)),
-                        _Stat('عدد الوحدات المباعة', '${stats.totalUnitsSold}'),
+                        _Stat('عدد الوحدات المباعة', formatQuantity(stats.totalUnitsSold)),
                         _Stat('مديونية ناتجة عن فواتيره',
                             _money(stats.outstandingInvoiceAmount),
                             isWarning: stats.outstandingInvoiceAmount > 0),

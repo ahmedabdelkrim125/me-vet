@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -89,7 +90,7 @@ class _HistoricalProductPickerSheetState
                                 .copyWith(fontSize: 13.sp),
                           ),
                           trailing: Text(
-                            '${product.basePrice.toStringAsFixed(0)} ج.م',
+                            '${formatDecimal(product.basePrice)} ج.م',
                             style: TextStyle(color: colors.text),
                           ),
                           onTap: () => Navigator.pop(context, product),

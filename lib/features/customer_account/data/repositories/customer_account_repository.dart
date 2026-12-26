@@ -43,5 +43,5 @@ abstract class CustomerAccountRepository {
     String? notes,
   });
 
-  Future<Map<String, int>> getReturnedQuantities({required String invoiceId});
+  Future<Map<String, double>> getReturnedQuantities({required String invoiceId});
 }

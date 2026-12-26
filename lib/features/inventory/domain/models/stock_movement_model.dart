@@ -4,7 +4,7 @@ class StockMovementModel {
   final String? productName;
   final String? vehicleId;
   final String type;
-  final int quantity;
+  final double quantity;
   final String? createdBy;
   final DateTime createdAt;
   final String? referenceId;
@@ -33,7 +33,7 @@ class StockMovementModel {
       type == 'deducted_from_vehicle' ||
       type == 'returned_to_warehouse';
 
-  int get signedQuantity => isOutgoing ? -quantity : quantity;
+  double get signedQuantity => isOutgoing ? -quantity : quantity;
 
   String get arabicTypeLabel {
     switch (type) {
@@ -64,7 +64,7 @@ class StockMovementModel {
       productName: pName,
       vehicleId: map['vehicle_id'] as String?,
       type: map['type'] as String,
-      quantity: (map['quantity'] as num).toInt(),
+      quantity: (map['quantity'] as num).toDouble(),
       createdBy: map['created_by'] as String?,
       createdAt: DateTime.parse(map['created_at'] as String),
       referenceId: map['reference_id'] as String?,

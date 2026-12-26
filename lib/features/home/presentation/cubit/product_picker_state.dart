@@ -10,7 +10,7 @@ class ProductPickerState {
   final List<InvoiceProductModel> visibleProducts;
   final Map<String, String> searchKeys;
   final Map<String, CustomerProductPrice> customerPrices;
-  final Map<String, int> stockByProductId;
+  final Map<String, double> stockByProductId;
   final String query;
   final String? message;
 
@@ -59,12 +59,12 @@ class ProductPickerState {
 
   double get cartTotal => cart.fold<double>(0, (sum, line) => sum + line.total);
 
-  int quantityFor(InvoiceProductModel product) {
+  double quantityFor(InvoiceProductModel product) {
     final match = cart.where((c) => c.product.id == product.id);
     return match.isEmpty ? 0 : match.first.quantity;
   }
 
-  int availableStockFor(InvoiceProductModel product) =>
+  double availableStockFor(InvoiceProductModel product) =>
       stockByProductId[product.id] ?? 0;
 
   double? previousPriceFor(InvoiceProductModel product) =>

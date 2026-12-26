@@ -21,7 +21,7 @@ class RepPerformanceStats {
   final int customersWithInvoices;
   final int invoiceCount;
   final double totalSales;
-  final int totalUnitsSold;
+  final double totalUnitsSold;
   final double totalCollections;
   final int returnCount;
   final double totalReturns;
@@ -76,7 +76,7 @@ class RepPerformanceStats {
       customersWithInvoices: i('customers_with_invoices'),
       invoiceCount: i('invoice_count'),
       totalSales: d('total_sales'),
-      totalUnitsSold: i('total_units_sold'),
+      totalUnitsSold: (json['total_units_sold'] as num?)?.toDouble() ?? 0,
       totalCollections: d('total_collections'),
       returnCount: i('return_count'),
       totalReturns: d('total_returns'),

@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -96,7 +97,7 @@ class InvoiceStatementRow extends StatelessWidget {
               ),
             ),
             Text(
-              '${totalWithOldDebt.toStringAsFixed(0)} ج.م',
+              '${formatDecimal(totalWithOldDebt)} ج.م',
               style: AppTextStyles.cairoMedium16
                   .copyWith(color: colors.text, fontSize: 12.sp),
             ),

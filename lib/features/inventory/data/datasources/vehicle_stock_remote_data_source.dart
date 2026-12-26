@@ -71,7 +71,7 @@ class VehicleStockRemoteDataSource {
   Future<void> loadToVehicle({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required int minThreshold,
     String? note,
   }) async {
@@ -90,7 +90,7 @@ class VehicleStockRemoteDataSource {
   Future<void> deductFromVehicle({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required String referenceId,
     String? note,
   }) async {
@@ -124,7 +124,7 @@ class VehicleStockRemoteDataSource {
   Future<void> returnToVehicle({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required String referenceId,
     String? note,
   }) async {
@@ -143,7 +143,7 @@ class VehicleStockRemoteDataSource {
   Future<void> updateVehicleStockQuantity({
     required String vehicleId,
     required String productId,
-    required int newQuantity,
+    required double newQuantity,
     String? note,
   }) async {
     await _supabase.rpc(

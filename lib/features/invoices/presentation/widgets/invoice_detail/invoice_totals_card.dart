@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/features/invoices/data/invoices_repository.dart';
 import 'package:mivet_app/features/invoices/presentation/widgets/invoice_detail/invoice_info_card.dart';
@@ -29,7 +30,7 @@ class InvoiceTotalsCard extends StatelessWidget {
       children: [
         InvoiceInfoRow(
           label: 'الإجمالي قبل الخصم',
-          value: '${detail.subtotal.toStringAsFixed(0)} ج.م',
+          value: '${formatDecimal(detail.subtotal)} ج.م',
         ),
         if (detail.discountPercent > 0)
           InvoiceInfoRow(
@@ -38,21 +39,21 @@ class InvoiceTotalsCard extends StatelessWidget {
           ),
         InvoiceInfoRow(
           label: 'الإجمالي',
-          value: '${detail.totalAmount.toStringAsFixed(0)} ج.م',
+          value: '${formatDecimal(detail.totalAmount)} ج.م',
           highlight: true,
         ),
         if (previousBalance != null) ...[
           InvoiceInfoRow(
             label:
                 isCredit ? 'رصيد العميل السابق (دائن)' : 'الرصيد السابق للعميل',
-            value: '${previousBalance.abs().toStringAsFixed(0)} ج.م',
+            value: '${formatDecimal(previousBalance.abs())} ج.م',
           ),
           if (previousBalance.abs() > 0.005)
             InvoiceInfoRow(
               label: accountTotal < 0
                   ? 'رصيد العميل بعد الفاتورة (دائن)'
                   : 'إجمالي الحساب',
-              value: '${accountTotal.abs().toStringAsFixed(0)} ج.م',
+              value: '${formatDecimal(accountTotal.abs())} ج.م',
             ),
         ],
         if (returnedTotal > 0)
@@ -62,22 +63,22 @@ class InvoiceTotalsCard extends StatelessWidget {
           ),
         InvoiceInfoRow(
           label: 'المدفوع الآن',
-          value: '${paid.toStringAsFixed(0)} ج.م',
+          value: '${formatDecimal(paid)} ج.م',
         ),
         if (laterCollections > 0.005)
           InvoiceInfoRow(
             label: 'تحصيلات لاحقة على الفاتورة',
-            value: '${laterCollections.toStringAsFixed(0)} ج.م',
+            value: '${formatDecimal(laterCollections)} ج.م',
           ),
         if (remaining < -0.005)
           InvoiceInfoRow(
             label: 'رصيد للعميل (دائن)',
-            value: '${(-remaining).toStringAsFixed(0)} ج.م',
+            value: '${formatDecimal((-remaining))} ج.م',
           )
         else
           InvoiceInfoRow(
             label: 'المتبقي على العميل',
-            value: '${remaining.toStringAsFixed(0)} ج.م',
+            value: '${formatDecimal(remaining)} ج.م',
           ),
       ],
     );

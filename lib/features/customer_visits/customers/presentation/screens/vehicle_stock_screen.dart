@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -850,7 +851,7 @@ class _VehicleStockViewState extends State<_VehicleStockView>
               for (final entry in entries)
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 3.h),
-                  child: Text('${entry.product.name} × ${entry.quantity}'),
+                  child: Text('${entry.product.name} × ${formatQuantity(entry.quantity)}'),
                 ),
               SizedBox(height: 10.h),
               Text(
@@ -916,7 +917,7 @@ class _VehicleStockViewState extends State<_VehicleStockView>
     final product = stock.product;
     if (product == null) return;
 
-    final newQuantity = await showModalBottomSheet<int>(
+    final newQuantity = await showModalBottomSheet<double>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

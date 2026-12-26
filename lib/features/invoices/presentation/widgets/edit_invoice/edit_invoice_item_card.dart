@@ -9,7 +9,7 @@ class EditInvoiceItemCard extends StatelessWidget {
   final InvoiceItemDraft item;
   final VoidCallback onIncrease;
   final VoidCallback onDecrease;
-  final ValueChanged<int> onEditQuantity;
+  final ValueChanged<double> onEditQuantity;
   final VoidCallback onEditPrice;
   final VoidCallback onRemove;
 

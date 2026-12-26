@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -42,7 +43,7 @@ class CustomerTopProductsSection extends StatelessWidget {
                   for (final product in shown)
                     _ProductRow(
                       name: product.name,
-                      trailing: '${product.price.toStringAsFixed(0)} ج.م',
+                      trailing: '${formatDecimal(product.price)} ج.م',
                       subtitle:
                           'آخر شراء ${_formatDate(product.lastPurchaseDate)}',
                     ),
@@ -79,7 +80,7 @@ class CustomerNotBoughtSection extends StatelessWidget {
                   for (final product in shown)
                     _ProductRow(
                       name: product.name,
-                      trailing: '${product.price.toStringAsFixed(0)} ج.م',
+                      trailing: '${formatDecimal(product.price)} ج.م',
                       subtitle:
                           'آخر شراء ${_formatDate(product.lastPurchaseDate)}',
                       showAddButton: true,

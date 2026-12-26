@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/errors/app_toast.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -14,7 +15,7 @@ Future<ProductModel?> showAddProductSheet(
   int? initialVehicleQuantity,
   int? vehicleMinThreshold,
   Future<void> Function(int minThreshold)? onSaveVehicleMinThreshold,
-  Future<void> Function(ProductModel product, int quantity)? onCreated,
+  Future<void> Function(ProductModel product, double quantity)? onCreated,
 }) =>
     showModalBottomSheet<ProductModel>(
       context: context,
@@ -34,7 +35,7 @@ class _AddProductSheet extends StatefulWidget {
   final int? initialVehicleQuantity;
   final int? vehicleMinThreshold;
   final Future<void> Function(int minThreshold)? onSaveVehicleMinThreshold;
-  final Future<void> Function(ProductModel product, int quantity)? onCreated;
+  final Future<void> Function(ProductModel product, double quantity)? onCreated;
   const _AddProductSheet({
     this.productToEdit,
     this.initialVehicleQuantity,
@@ -58,7 +59,9 @@ class _AddProductSheetState extends State<_AddProductSheet> {
       text:
           '${widget.vehicleMinThreshold ?? widget.productToEdit?.minStockThreshold ?? 5}');
   late final _quantity = TextEditingController(
-      text: widget.initialVehicleQuantity?.toString() ?? '');
+      text: widget.initialVehicleQuantity == null
+          ? ''
+          : formatQuantity(widget.initialVehicleQuantity!));
   List<ProductCatalogItem> _categories = const [];
   String? _category, _imagePath;
   DateTime? _expiryDate;
@@ -143,8 +146,8 @@ class _AddProductSheetState extends State<_AddProductSheet> {
     final wholesale = double.tryParse(_wholesale.text.trim());
     final threshold = int.tryParse(_threshold.text.trim());
     final quantity = widget.initialVehicleQuantity == null
-        ? 1
-        : int.tryParse(_quantity.text.trim());
+        ? 1.0
+        : parseDecimal(_quantity.text);
     if (_name.text.trim().isEmpty ||
         _category == null ||
         retail == null ||
@@ -262,7 +265,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
                   _field('الحد الأدنى للمخزون', _threshold),
                   if (widget.initialVehicleQuantity != null) ...[
                     SizedBox(height: 12.h),
-                    _field('الكمية الأولية للعربية', _quantity)
+                    _field('الكمية الأولية للعربية', _quantity, decimal: true)
                   ],
                   SizedBox(height: 12.h),
                   _dropdown(
@@ -299,6 +302,8 @@ class _AddProductSheetState extends State<_AddProductSheet> {
           {bool decimal = false, bool text = false}) =>
       TextField(
           controller: controller,
+          inputFormatters:
+              decimal ? const [DecimalInputFormatter()] : null,
           keyboardType: text
               ? TextInputType.text
               : decimal

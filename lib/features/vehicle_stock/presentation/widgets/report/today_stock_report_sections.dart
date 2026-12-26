@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:pdf/widgets.dart' as pw;
 import '../../../../inventory/domain/models/product_catalog.dart';
 import '../../../../inventory/domain/models/vehicle_stock_added_today_model.dart';
@@ -27,8 +28,8 @@ ReportSection buildTodayStockReportSection(
   for (var i = 0; i < items.length; i++) {
     final item = items[i];
     rows.add([
-      '${item.currentQuantity}',
-      '${item.quantityAdded}',
+      formatQuantity(item.currentQuantity),
+      formatQuantity(item.quantityAdded),
       sanitizeReportText(item.productName),
       '${i + 1}',
     ]);

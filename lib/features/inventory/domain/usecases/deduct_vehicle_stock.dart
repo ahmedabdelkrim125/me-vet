@@ -8,7 +8,7 @@ class DeductVehicleStock {
   Future<void> call({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required String referenceId,
     String? note,
   }) {

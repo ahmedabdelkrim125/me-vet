@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
@@ -51,7 +52,7 @@ class _RefundCreditDialogState extends State<_RefundCreditDialog> {
   void initState() {
     super.initState();
     _amountController =
-        TextEditingController(text: widget.credit.toStringAsFixed(0));
+        TextEditingController(text: formatDecimal(widget.credit));
   }
 
   @override
@@ -108,7 +109,7 @@ class _RefundCreditDialogState extends State<_RefundCreditDialog> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '${widget.customerName} — رصيده الدائن ${widget.credit.toStringAsFixed(0)} ج.م',
+              '${widget.customerName} — رصيده الدائن ${formatDecimal(widget.credit)} ج.م',
               style: AppTextStyles.almaraiRegular14
                   .copyWith(color: colors.textMuted, fontSize: 12.sp),
             ),

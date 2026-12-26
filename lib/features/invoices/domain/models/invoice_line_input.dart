@@ -2,7 +2,7 @@ class InvoiceLineInput {
   final String? productId;
   final String productName;
   final double unitPrice;
-  final int quantity;
+  final double quantity;
 
   const InvoiceLineInput({
     required this.productId,

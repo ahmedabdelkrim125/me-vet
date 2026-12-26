@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -18,7 +19,7 @@ class ApplyCreditDialog extends StatefulWidget {
 
 class _ApplyCreditDialogState extends State<ApplyCreditDialog> {
   late final TextEditingController _controller = TextEditingController(
-    text: widget.maxAmount.toStringAsFixed(0),
+    text: formatDecimal(widget.maxAmount),
   );
 
   @override
@@ -44,10 +45,10 @@ class _ApplyCreditDialogState extends State<ApplyCreditDialog> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'المتبقي على الفاتورة: ${widget.remaining.toStringAsFixed(0)} ج.م',
+                'المتبقي على الفاتورة: ${formatDecimal(widget.remaining)} ج.م',
               ),
               const SizedBox(height: 4),
-              Text('رصيد العميل المتاح: ${maxAmount.toStringAsFixed(0)} ج.م'),
+              Text('رصيد العميل المتاح: ${formatDecimal(maxAmount)} ج.م'),
               const SizedBox(height: 12),
               TextField(
                 controller: _controller,

@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -272,7 +273,7 @@ class _DailyCollectionsSectionState extends State<DailyCollectionsSection> {
                   ),
                 ),
                 Text(
-                  '${_total.toStringAsFixed(0)} ج.م',
+                  '${formatDecimal(_total)} ج.م',
                   style: AppTextStyles.cairoBold18
                       .copyWith(fontSize: 15.sp, color: AppColors.primaryGreen),
                 ),
@@ -326,7 +327,7 @@ class _DailyCollectionsSectionState extends State<DailyCollectionsSection> {
                       ),
                     ),
                     Text(
-                      '${collection.amount.toStringAsFixed(0)} ج.م',
+                      '${formatDecimal(collection.amount)} ج.م',
                       style: AppTextStyles.cairoBold18.copyWith(
                           fontSize: 13.sp, color: AppColors.primaryGreen),
                     ),

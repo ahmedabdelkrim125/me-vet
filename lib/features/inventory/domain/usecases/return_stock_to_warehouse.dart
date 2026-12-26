@@ -9,7 +9,7 @@ class ReturnStockToWarehouse {
 
   Future<void> call({
     required String vehicleId,
-    required Map<String, int> quantities,
+    required Map<String, double> quantities,
     String? note,
   }) {
     if (quantities.isEmpty) {

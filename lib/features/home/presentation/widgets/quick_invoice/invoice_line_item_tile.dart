@@ -12,7 +12,7 @@ class InvoiceLineItemTile extends StatefulWidget {
   final InvoiceLineItemModel item;
   final bool loadingCustomerPrices;
   final ValueChanged<double> onPriceChanged;
-  final ValueChanged<int> onQuantityChanged;
+  final ValueChanged<double> onQuantityChanged;
   final VoidCallback onRemove;
 
   const InvoiceLineItemTile({

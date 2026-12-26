@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/di/service_locator.dart';
@@ -10,7 +11,7 @@ import 'package:mivet_app/features/invoices/presentation/cubit/edit_invoice_stat
 
 typedef VehicleStockPickerData = ({
   List<ProductModel> products,
-  Map<String, int> quantities,
+  Map<String, double> quantities,
 });
 
 class EditInvoiceCubit extends Cubit<EditInvoiceState> {
@@ -94,9 +95,9 @@ class EditInvoiceCubit extends Cubit<EditInvoiceState> {
   void decreaseQuantity(InvoiceItemDraft item) =>
       setQuantity(item, item.quantity - 1);
 
-  void setQuantity(InvoiceItemDraft item, int value) {
-    if (value < 1) return;
-    item.quantity = value;
+  void setQuantity(InvoiceItemDraft item, double value) {
+    if (value <= 0) return;
+    item.quantity = roundQuantity(value);
     emit(state.copyWith(items: List.of(_draft.items)));
   }
 
@@ -155,10 +156,10 @@ class EditInvoiceCubit extends Cubit<EditInvoiceState> {
           stockState.selectedVehicleId == null) {
         throw Exception(stockState.errorMessage ?? 'تعذر تحميل مخزون العربية');
       }
-      final quantities = <String, int>{};
+      final quantities = <String, double>{};
       final products = <ProductModel>[];
       for (final stock in stockState.vehicleStock) {
-        final quantity = stock.quantity > 0 ? stock.quantity : 0;
+        final quantity = stock.quantity > 0 ? stock.quantity : 0.0;
         quantities[stock.productId] = quantity;
         final product = stock.product;
         if (quantity > 0 && product != null && !product.isDeleted) {

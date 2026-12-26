@@ -19,7 +19,7 @@ class InvoiceProductsSection extends StatelessWidget {
   final ValueChanged<int> onPageChanged;
   final VoidCallback onAdd;
   final void Function(InvoiceLineItemModel, double) onPriceChanged;
-  final void Function(InvoiceLineItemModel, int) onQuantityChanged;
+  final void Function(InvoiceLineItemModel, double) onQuantityChanged;
   final void Function(InvoiceLineItemModel) onRemove;
   final double subtotal;
   final TextEditingController discountController;

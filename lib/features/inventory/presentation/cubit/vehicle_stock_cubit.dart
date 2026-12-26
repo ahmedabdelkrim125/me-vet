@@ -17,7 +17,7 @@ import 'vehicle_stock_state.dart';
 class VehicleStockBatchItem {
   final String productId;
   final String productName;
-  final int quantity;
+  final double quantity;
   final int minThreshold;
 
   const VehicleStockBatchItem({
@@ -179,7 +179,7 @@ class VehicleStockCubit extends Cubit<VehicleStockState> {
   Future<void> loadStock({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required int minThreshold,
     String? note,
   }) async {
@@ -249,7 +249,7 @@ class VehicleStockCubit extends Cubit<VehicleStockState> {
   Future<void> deductStock({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required String referenceId,
     String? note,
   }) async {
@@ -276,7 +276,7 @@ class VehicleStockCubit extends Cubit<VehicleStockState> {
   Future<void> returnStock({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required String referenceId,
     String? note,
   }) async {
@@ -302,7 +302,7 @@ class VehicleStockCubit extends Cubit<VehicleStockState> {
 
   Future<bool> returnStockToWarehouse({
     required String vehicleId,
-    required Map<String, int> quantities,
+    required Map<String, double> quantities,
     String? note,
   }) async {
     if (isClosed || quantities.isEmpty) return false;
@@ -336,7 +336,7 @@ class VehicleStockCubit extends Cubit<VehicleStockState> {
   Future<void> updateStockQuantity({
     required String vehicleId,
     required String productId,
-    required int newQuantity,
+    required double newQuantity,
     String? note,
   }) async {
     if (isClosed) return;

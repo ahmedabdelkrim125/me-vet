@@ -23,7 +23,7 @@ class CustomerAccountState extends Equatable {
   final AppException? ledgerError;
   final String? actionSuccessMessage;
 
-  final Map<String, int>? returnedQuantities;
+  final Map<String, double>? returnedQuantities;
 
   final CollectionReceipt? receipt;
   final AppException? receiptError;
@@ -55,7 +55,7 @@ class CustomerAccountState extends Equatable {
     bool clearActionError = false,
     bool clearActionSuccess = false,
     bool clearLedgerError = false,
-    Map<String, int>? returnedQuantities,
+    Map<String, double>? returnedQuantities,
     CollectionReceipt? receipt,
     AppException? receiptError,
     bool clearReceipt = false,

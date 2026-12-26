@@ -8,7 +8,7 @@ class LoadVehicleStock {
   Future<void> call({
     required String vehicleId,
     required String productId,
-    required int quantity,
+    required double quantity,
     required int minThreshold,
     String? note,
   }) {

@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -9,7 +10,7 @@ import '../../../../inventory/domain/models/product_catalog.dart';
 
 class ProductQuantityEntry {
   final ProductModel product;
-  final int quantity;
+  final double quantity;
 
   const ProductQuantityEntry({required this.product, required this.quantity});
 }
@@ -17,8 +18,8 @@ class ProductQuantityEntry {
 class MultiProductPickerSheet extends StatefulWidget {
   final List<ProductModel> products;
   final ProductCatalog catalog;
-  final Map<String, int> currentQuantities;
-  final Map<String, int>? maxQuantities;
+  final Map<String, double> currentQuantities;
+  final Map<String, double>? maxQuantities;
   final String title;
   final String subtitle;
   final String Function(int count)? submitLabelBuilder;
@@ -83,8 +84,8 @@ class _MultiProductPickerSheetState extends State<MultiProductPickerSheet> {
     });
   }
 
-  int _quantityOf(String productId) =>
-      int.tryParse(_quantityControllers[productId]?.text.trim() ?? '') ?? 0;
+  double _quantityOf(String productId) =>
+      parseDecimal(_quantityControllers[productId]?.text ?? '') ?? 0;
 
   int get _missingQuantityCount =>
       _selected.keys.where((id) => _quantityOf(id) <= 0).length;
@@ -266,7 +267,7 @@ class _MultiProductPickerSheetState extends State<MultiProductPickerSheet> {
     final current = widget.currentQuantities[product.id];
     final subtitle = [
       widget.catalog.categoryName(product.category),
-      if (current != null) 'في العربية: $current',
+      if (current != null) 'في العربية: ${formatQuantity(current)}',
     ].join(' • ');
 
     return Container(
@@ -314,10 +315,11 @@ class _MultiProductPickerSheetState extends State<MultiProductPickerSheet> {
                   child: TextField(
                     controller: _quantityControllers[product.id],
                     autofocus: _justSelectedId == product.id,
-                    keyboardType: TextInputType.number,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
                     textAlign: TextAlign.center,
                     inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
+                      const DecimalInputFormatter(),
                       LengthLimitingTextInputFormatter(5),
                     ],
                     onChanged: (_) => setState(() {}),

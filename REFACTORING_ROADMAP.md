@@ -10,7 +10,7 @@
 ## How to Read This Roadmap
 
 - Tasks are grouped by **phase** and **priority** (P1 = critical, P5 = low).
-- Each task has an ID matching the AUDIT_REPORT.md issue IDs.
+- Each task has its own Task ID; the Ref column lists the matching AUDIT_REPORT.md issue IDs.
 - **Complexity:** Easy / Medium / Hard.
 - **Dependencies** list tasks that must be completed first.
 - **No code changes are made by this document.**

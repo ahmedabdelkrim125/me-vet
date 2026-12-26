@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -6,7 +7,7 @@ import 'package:mivet_app/core/utils/responsive_extension.dart';
 
 class EditVehicleStockQuantitySheet extends StatefulWidget {
   final String productName;
-  final int initialQuantity;
+  final double initialQuantity;
 
   const EditVehicleStockQuantitySheet({
     super.key,
@@ -21,7 +22,7 @@ class EditVehicleStockQuantitySheet extends StatefulWidget {
 
 class _EditVehicleStockQuantitySheetState
     extends State<EditVehicleStockQuantitySheet> {
-  late int _quantity;
+  late double _quantity;
   late final TextEditingController _quantityController;
   final FocusNode _quantityFocusNode = FocusNode();
 
@@ -29,7 +30,7 @@ class _EditVehicleStockQuantitySheetState
   void initState() {
     super.initState();
     _quantity = widget.initialQuantity;
-    _quantityController = TextEditingController(text: '$_quantity');
+    _quantityController = TextEditingController(text: formatQuantity(_quantity));
     _quantityFocusNode.addListener(() {
       if (!_quantityFocusNode.hasFocus) _commitTypedQuantity();
     });
@@ -43,14 +44,14 @@ class _EditVehicleStockQuantitySheetState
   }
 
   void _syncControllerWithQuantity() {
-    _quantityController.text = '$_quantity';
+    _quantityController.text = formatQuantity(_quantity);
     _quantityController.selection = TextSelection.collapsed(
       offset: _quantityController.text.length,
     );
   }
 
   void _commitTypedQuantity() {
-    final typed = int.tryParse(_quantityController.text.trim());
+    final typed = parseDecimal(_quantityController.text);
     if (typed == null || typed < 0) {
       _syncControllerWithQuantity();
       return;
@@ -60,7 +61,7 @@ class _EditVehicleStockQuantitySheetState
 
   void _increment() {
     setState(() {
-      _quantity++;
+      _quantity = roundQuantity(_quantity + 1);
       _syncControllerWithQuantity();
     });
   }
@@ -68,7 +69,7 @@ class _EditVehicleStockQuantitySheetState
   void _decrement() {
     if (_quantity > 0) {
       setState(() {
-        _quantity--;
+        _quantity = _quantity > 1 ? roundQuantity(_quantity - 1) : 0;
         _syncControllerWithQuantity();
       });
     }
@@ -130,7 +131,9 @@ class _EditVehicleStockQuantitySheetState
                 child: TextField(
                   controller: _quantityController,
                   focusNode: _quantityFocusNode,
-                  keyboardType: TextInputType.number,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  inputFormatters: const [DecimalInputFormatter()],
                   textAlign: TextAlign.center,
                   style: AppTextStyles.cairoBold18
                       .copyWith(color: context.colors.text, fontSize: 24.sp),

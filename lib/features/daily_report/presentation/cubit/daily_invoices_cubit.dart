@@ -1,4 +1,3 @@
-import 'package:mivet_app/features/customer_account/data/repositories/sales_returns_repository.dart';
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/utils/pdf_export.dart';
@@ -99,8 +98,7 @@ class DailyInvoicesCubit extends Cubit<DailyInvoicesState> {
     final summaryFuture = _pdfDataService.fetchSummary(invoice.id);
     final detail = await _detailWithRetry(invoice.code);
     final summary = await summaryFuture;
-    final returns =
-        await SalesReturnsRepository.instance.getForInvoice(detail.id);
+    final returns = await _pdfDataService.fetchReturns(detail.id);
     return DailyInvoicePdfEntry(
       invoiceCode: detail.code,
       customerName: invoice.customerName,

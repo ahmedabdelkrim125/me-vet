@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
 import 'package:mivet_app/core/location/location_service.dart';
@@ -49,7 +50,7 @@ class _EditCustomerBottomSheetState extends State<_EditCustomerBottomSheet> {
     _phoneController = TextEditingController(text: customer.phone);
     _addressController = TextEditingController(text: customer.address);
     _creditLimitController =
-        TextEditingController(text: customer.creditLimit.toStringAsFixed(0));
+        TextEditingController(text: formatDecimal(customer.creditLimit));
     _selectedCategory = customerCategories.indexOf(customer.category);
     if (_selectedCategory == -1) _selectedCategory = 0;
     _latitude = customer.latitude;

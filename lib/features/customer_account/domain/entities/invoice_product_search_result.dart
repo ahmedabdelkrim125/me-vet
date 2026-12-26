@@ -6,10 +6,10 @@ class InvoiceProductSearchResult {
   final String customerId;
   final String customerName;
   final String productName;
-  final int quantity;
+  final double quantity;
   final double unitPrice;
-  final int returnedQuantity;
-  final int returnableQuantity;
+  final double returnedQuantity;
+  final double returnableQuantity;
 
   const InvoiceProductSearchResult({
     required this.invoiceItemId,
@@ -34,10 +34,10 @@ class InvoiceProductSearchResult {
       customerId: json['customer_id'] as String,
       customerName: json['customer_name'] as String,
       productName: json['product_name'] as String,
-      quantity: json['quantity'] as int,
+      quantity: (json['quantity'] as num).toDouble(),
       unitPrice: (json['unit_price'] as num).toDouble(),
-      returnedQuantity: (json['returned_quantity'] as num?)?.toInt() ?? 0,
-      returnableQuantity: (json['returnable_quantity'] as num?)?.toInt() ?? 0,
+      returnedQuantity: (json['returned_quantity'] as num?)?.toDouble() ?? 0,
+      returnableQuantity: (json['returnable_quantity'] as num?)?.toDouble() ?? 0,
     );
   }
 }

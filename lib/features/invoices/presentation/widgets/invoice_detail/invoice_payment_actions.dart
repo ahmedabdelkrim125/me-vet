@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/utils/responsive_extension.dart';
 import 'package:mivet_app/features/invoices/data/invoices_repository.dart';
@@ -48,7 +49,7 @@ class InvoicePaymentActions extends StatelessWidget {
             onPressed: onApplyCredit,
             icon: Icons.account_balance_wallet_outlined,
             label: Text(
-              'سداد من رصيد العميل (${applicableCredit.toStringAsFixed(0)} ج.م)',
+              'سداد من رصيد العميل (${formatDecimal(applicableCredit)} ج.م)',
             ),
           ),
       ],

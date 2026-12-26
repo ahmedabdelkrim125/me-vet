@@ -1,17 +1,14 @@
 String formatMoney(double value) {
   final negative = value < 0;
-  final whole = value.abs().truncate();
-  final decimals = (value.abs() - whole);
-  final digits = whole.toString();
+  final parts = value.abs().toStringAsFixed(2).split('.');
+  final digits = parts.first;
   final buffer = StringBuffer();
   for (int i = 0; i < digits.length; i++) {
     if (i != 0 && (digits.length - i) % 3 == 0) buffer.write(',');
     buffer.write(digits[i]);
   }
   var out = buffer.toString();
-  if (decimals > 0.005) {
-    out += '.${(decimals * 100).round().toString().padLeft(2, '0')}';
-  }
+  if (parts.last != '00') out += '.${parts.last}';
   return '${negative ? '-' : ''}$out ج.م';
 }
 

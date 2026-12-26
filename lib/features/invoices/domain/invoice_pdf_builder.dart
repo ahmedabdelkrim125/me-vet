@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:mivet_app/features/customer_account/domain/entities/invoice_return.dart';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -10,7 +11,7 @@ import 'package:mivet_app/core/utils/pdf_page_background.dart';
 
 class InvoicePdfLineItem {
   final String name;
-  final int quantity;
+  final double quantity;
   final double price;
   final double total;
 
@@ -466,7 +467,7 @@ class InvoicePdfBuilder {
       rows.add([
         _formatPlain(item.total),
         _formatPlain(item.price),
-        '${item.quantity}',
+        formatQuantity(item.quantity),
         item.name,
         '${startIndex + i + 1}',
       ]);
@@ -570,7 +571,7 @@ class InvoicePdfBuilder {
             [
               _formatPlain(line.total),
               _formatPlain(line.unitPrice),
-              '${line.quantity}',
+              formatQuantity(line.quantity),
               line.productName,
               item.code,
             ],
@@ -663,19 +664,15 @@ class InvoicePdfBuilder {
   }
 
   static String _formatAmount(double value) {
-    final whole = value.abs().truncate();
-    final digits = whole.toString();
+    final parts = formatDecimal(value.abs()).split('.');
+    final digits = parts.first;
     final buffer = StringBuffer();
     for (int i = 0; i < digits.length; i++) {
       if (i != 0 && (digits.length - i) % 3 == 0) buffer.write(',');
       buffer.write(digits[i]);
     }
-    var out = (value < 0 ? '-' : '') + buffer.toString();
-    final decimals = (value.abs() - whole);
-    if (decimals > 0.005) {
-      out += '.${(decimals * 100).round().toString().padLeft(2, '0')}';
-    }
-    return out;
+    if (parts.length > 1) buffer.write('.${parts[1]}');
+    return '${value < 0 ? '-' : ''}$buffer';
   }
 
   static String _formatDate(DateTime date) {

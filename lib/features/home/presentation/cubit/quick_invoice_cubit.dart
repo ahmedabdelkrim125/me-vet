@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/features/invoices/data/invoices_repository.dart';
@@ -96,7 +97,7 @@ class QuickInvoiceCubit extends Cubit<QuickInvoiceState> {
     emit(state.copyWith(lineItems: List.of(state.lineItems)));
   }
 
-  void changeQuantity(InvoiceLineItemModel item, int desiredQuantity) {
+  void changeQuantity(InvoiceLineItemModel item, double desiredQuantity) {
     final result = _applyStockGuard(
       stockInfo: VehicleStockInfo.fromState(_vehicleStockCubit.state),
       product: item.product,
@@ -109,7 +110,7 @@ class QuickInvoiceCubit extends Cubit<QuickInvoiceState> {
       items.remove(item);
       page = _clampPage(page, items.length);
     } else {
-      item.quantity = result.quantity;
+      item.quantity = roundQuantity(result.quantity);
     }
     emit(state.copyWith(
       lineItems: items,
@@ -358,11 +359,11 @@ class QuickInvoiceCubit extends Cubit<QuickInvoiceState> {
     return null;
   }
 
-  ({int quantity, String? message}) _applyStockGuard({
+  ({double quantity, String? message}) _applyStockGuard({
     required VehicleStockInfo stockInfo,
     required InvoiceProductModel product,
-    required int currentQuantity,
-    required int desiredQuantity,
+    required double currentQuantity,
+    required double desiredQuantity,
   }) {
     if (desiredQuantity <= currentQuantity) {
       return (

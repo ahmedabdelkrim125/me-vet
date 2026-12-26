@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/utils/number_format.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -5,10 +6,10 @@ import 'package:mivet_app/core/utils/responsive_extension.dart';
 import 'package:mivet_app/features/invoices/presentation/widgets/edit_invoice/edit_quantity_dialog.dart';
 
 class EditInvoiceQuantityControl extends StatelessWidget {
-  final int quantity;
+  final double quantity;
   final VoidCallback onIncrease;
   final VoidCallback onDecrease;
-  final ValueChanged<int> onEditQuantity;
+  final ValueChanged<double> onEditQuantity;
 
   const EditInvoiceQuantityControl({
     super.key,
@@ -19,7 +20,7 @@ class EditInvoiceQuantityControl extends StatelessWidget {
   });
 
   Future<void> _promptQuantity(BuildContext context) async {
-    final value = await showDialog<int>(
+    final value = await showDialog<double>(
       context: context,
       builder: (_) => EditQuantityDialog(quantity: quantity),
     );
@@ -45,9 +46,9 @@ class EditInvoiceQuantityControl extends StatelessWidget {
           InkWell(
             onTap: () => _promptQuantity(context),
             child: SizedBox(
-              width: 32.w,
+              width: 46.w,
               child: Text(
-                '$quantity',
+                formatQuantity(quantity),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.cairoMedium16.copyWith(
                   color: colors.primary,
