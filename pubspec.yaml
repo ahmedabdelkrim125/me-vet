@@ -20,13 +20,13 @@ dependencies:
   intl: ^0.20.2
   hugeicons: ^1.1.7
   shared_preferences: ^2.5.5
-  flutter_launcher_icons: ^0.14.4
   url_launcher: ^6.3.1
   image_picker: ^1.2.3
   pdf: ^3.12.0
   printing: ^5.14.3
   font_awesome_flutter: ^11.0.0
   supabase_flutter: ^2.17.2
+  http: ^1.6.0
   flutter_dotenv: ^5.2.1
   flutter_bloc: ^9.1.1
   equatable: ^2.1.0
@@ -93,8 +93,3 @@ flutter:
     - family: Wessam
       fonts:
         - asset: assets/fonts/a-arslan-wessam-b.ttf
-
-flutter_launcher_icons:
-  android: "launcher_icon"
-  ios: true
-  image_path: "assets/images/logo_app.png"

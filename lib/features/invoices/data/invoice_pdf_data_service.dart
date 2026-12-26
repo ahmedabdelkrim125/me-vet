@@ -1,3 +1,4 @@
+import 'package:mivet_app/features/customer_account/data/repositories/sales_returns_repository.dart';
 import 'package:mivet_app/features/invoices/data/invoices_repository.dart';
 import 'package:mivet_app/features/invoices/domain/invoice_pdf_builder.dart';
 import 'package:mivet_app/features/invoices/domain/invoice_pdf_data_factory.dart';
@@ -31,7 +32,10 @@ class InvoicePdfDataService {
         await _invoicesRepository.getInvoiceDetailByCode(invoiceCode);
     final summary = await fetchSummary(detail.id);
     final repName = await _resolveRepName(detail, fallbackRepName);
+    final returns =
+        await SalesReturnsRepository.instance.getForInvoice(detail.id);
     return InvoicePdfDataFactory.fromDetail(
+      returns: returns,
       detail: detail,
       summary: summary,
       customerName: customerName,

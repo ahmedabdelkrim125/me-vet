@@ -6,7 +6,6 @@ class InvoicePaymentActions extends StatelessWidget {
   final InvoiceFullDetail detail;
   final double applicableCredit;
   final VoidCallback onCollectPayment;
-  final VoidCallback onAdjustOverpayment;
   final VoidCallback onApplyCredit;
 
   const InvoicePaymentActions({
@@ -14,7 +13,6 @@ class InvoicePaymentActions extends StatelessWidget {
     required this.detail,
     required this.applicableCredit,
     required this.onCollectPayment,
-    required this.onAdjustOverpayment,
     required this.onApplyCredit,
   });
 
@@ -52,12 +50,6 @@ class InvoicePaymentActions extends StatelessWidget {
             label: Text(
               'سداد من رصيد العميل (${applicableCredit.toStringAsFixed(0)} ج.م)',
             ),
-          ),
-        if (detail.paidNow > detail.totalAmount)
-          _button(
-            onPressed: onAdjustOverpayment,
-            icon: Icons.undo_rounded,
-            label: const Text('تخفيض المبلغ المدفوع'),
           ),
       ],
     );

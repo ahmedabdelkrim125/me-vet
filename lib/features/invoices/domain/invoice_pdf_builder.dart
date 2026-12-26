@@ -1,3 +1,4 @@
+import 'package:mivet_app/features/customer_account/domain/entities/invoice_return.dart';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:flutter/services.dart' show rootBundle;
@@ -42,9 +43,12 @@ class InvoicePdfData {
   final double totalDue;
   final double paidNow;
   final double remaining;
+  final double creditBalance;
   final double discountAmount;
 
   final List<InvoicePdfOldDebtLine> oldDebtCollected;
+
+  final List<InvoiceReturn> returns;
 
   const InvoicePdfData({
     required this.invoiceNumber,
@@ -57,9 +61,16 @@ class InvoicePdfData {
     required this.totalDue,
     required this.paidNow,
     required this.remaining,
+    this.creditBalance = 0,
     this.discountAmount = 0,
     this.oldDebtCollected = const [],
+    this.returns = const [],
   });
+
+  double get returnedTotal =>
+      returns.fold(0.0, (sum, item) => sum + item.total);
+
+  int get returnRows => returns.fold(0, (sum, item) => sum + item.lines.length);
 
   bool get hasDiscount => discountAmount > 0.005;
 
@@ -76,12 +87,6 @@ class InvoicePdfData {
 
   double get oldDebtTotal =>
       oldDebtCollected.fold(0.0, (sum, l) => sum + l.amount);
-
-  double get totalPaid {
-    final value = previousBalance + invoiceTotal - remaining;
-    final rounded = (value * 100).roundToDouble() / 100;
-    return rounded > paidNow ? rounded : paidNow;
-  }
 }
 
 class _BookPage {
@@ -133,31 +138,25 @@ class InvoicePdfBuilder {
           pageFormat: PdfPageFormat.a4,
           margin: const pw.EdgeInsets.all(28),
           theme: pw.ThemeData.withFont(base: regularFont, bold: boldFont),
+          textDirection: pw.TextDirection.rtl,
           buildBackground: (context) =>
               buildWhitePdfBackground(watermarkBytes: null),
         ),
-        footer: (context) => pw.Directionality(
-          textDirection: pw.TextDirection.rtl,
-          child: _buildFooter(),
-        ),
+        footer: (context) => _buildFooter(),
         build: (context) {
           final chunks = paginateItems(data.items);
           return [
-            pw.Directionality(
-              textDirection: pw.TextDirection.rtl,
-              child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-                children: [
-                  _buildTitle(data, boldFont),
-                  pw.SizedBox(height: 22),
-                  _buildMetaRow(data, boldFont),
-                  pw.SizedBox(height: 18),
-                  ..._buildChunkWidgets(chunks, boldFont, regularFont),
-                  pw.SizedBox(height: 16),
-                  _buildSummaryTable(data, boldFont, regularFont),
-                ],
-              ),
-            ),
+            _buildTitle(data, boldFont),
+            pw.SizedBox(height: 22),
+            _buildMetaRow(data, boldFont),
+            pw.SizedBox(height: 18),
+            ..._buildChunkWidgets(chunks, boldFont, regularFont),
+            pw.SizedBox(height: 16),
+            if (data.returns.isNotEmpty) ...[
+              _buildReturnsTable(data, boldFont, regularFont),
+              pw.SizedBox(height: 16),
+            ],
+            _buildSummaryTable(data, boldFont, regularFont),
           ];
         },
       ),
@@ -167,7 +166,7 @@ class InvoicePdfBuilder {
   }
 
   static bool fitsSingleImage(InvoicePdfData data) {
-    return data.items.length <= imageSinglePageMaxItems;
+    return data.items.length + data.returnRows <= imageSinglePageMaxItems;
   }
 
   static int imagePageCount(InvoicePdfData data) {
@@ -203,6 +202,10 @@ class InvoicePdfBuilder {
                 pw.SizedBox(height: 18),
                 _buildItemsTable(data.items, boldFont, regularFont),
                 pw.SizedBox(height: 16),
+                if (data.returns.isNotEmpty) ...[
+                  _buildReturnsTable(data, boldFont, regularFont),
+                  pw.SizedBox(height: 16),
+                ],
                 _buildSummaryTable(data, boldFont, regularFont),
               ],
             ),
@@ -271,7 +274,7 @@ class InvoicePdfBuilder {
   }
 
   static List<_BookPage> _paginateBook(InvoicePdfData data) {
-    const summaryCost = 8;
+    final summaryCost = data.returns.isEmpty ? 8 : data.returnRows + 11;
     final pages = <_BookPage>[];
     var index = 0;
     var capacity = bookFirstPageRows;
@@ -359,6 +362,10 @@ class InvoicePdfBuilder {
                 ),
               if (page.hasSummary) ...[
                 pw.SizedBox(height: 16),
+                if (data.returns.isNotEmpty) ...[
+                  _buildReturnsTable(data, boldFont, regularFont),
+                  pw.SizedBox(height: 16),
+                ],
                 _buildSummaryTable(data, boldFont, regularFont),
               ],
               pw.Spacer(),
@@ -532,10 +539,14 @@ class InvoicePdfBuilder {
         dueIsCredit ? 'رصيد العميل بعد الفاتورة (دائن)' : 'إجمالي الحساب',
         _formatAmount(accountTotal.abs()),
       ),
-      MapEntry('المبلغ المدفوع', _formatAmount(data.totalPaid)),
+      if (data.returns.isNotEmpty)
+        MapEntry('المرتجع', _formatAmount(data.returnedTotal)),
+      MapEntry('المبلغ المدفوع', _formatAmount(data.paidNow)),
       if (data.hasDiscount)
         MapEntry('الخصم', _formatAmount(data.discountAmount)),
-      MapEntry('المبلغ المتبقي', _formatAmount(data.remaining)),
+      data.creditBalance > 0.005
+          ? MapEntry('رصيد للعميل (دائن)', _formatAmount(data.creditBalance))
+          : MapEntry('المبلغ المتبقي', _formatAmount(data.remaining)),
     ].reversed.toList();
 
     final headers = columns.map((c) => c.key).toList();
@@ -543,6 +554,37 @@ class InvoicePdfBuilder {
 
     return _buildStyledTable(
         'ملخص الفاتورة', headers, [values], boldFont, regularFont);
+  }
+
+  static pw.Widget _buildReturnsTable(
+    InvoicePdfData data,
+    pw.Font boldFont,
+    pw.Font regularFont,
+  ) {
+    return _buildStyledTable(
+      'مرتجع المبيعات',
+      ['الإجمالي', 'السعر', 'العدد', 'الصنف / المنتج', 'رقم المرتجع'],
+      [
+        for (final item in data.returns)
+          for (final line in item.lines)
+            [
+              _formatPlain(line.total),
+              _formatPlain(line.unitPrice),
+              '${line.quantity}',
+              line.productName,
+              item.code,
+            ],
+      ],
+      boldFont,
+      regularFont,
+      columnWidths: const {
+        0: pw.FlexColumnWidth(1.2),
+        1: pw.FlexColumnWidth(1),
+        2: pw.FlexColumnWidth(0.8),
+        3: pw.FlexColumnWidth(3),
+        4: pw.FlexColumnWidth(1.8),
+      },
+    );
   }
 
   static pw.Widget buildSummarySection(

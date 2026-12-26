@@ -6,18 +6,22 @@ import 'package:mivet_app/features/invoices/presentation/widgets/invoice_detail/
 class InvoiceTotalsCard extends StatelessWidget {
   final InvoiceFullDetail detail;
   final InvoiceAccountSummary? accountSummary;
+  final double laterCollections;
+  final double returnedTotal;
 
   const InvoiceTotalsCard({
     super.key,
     required this.detail,
     this.accountSummary,
+    this.laterCollections = 0,
+    this.returnedTotal = 0,
   });
 
   @override
   Widget build(BuildContext context) {
     final summary = accountSummary;
     final paid = summary?.totalPaid ?? detail.paidNow;
-    final remaining = summary?.remaining ?? detail.remaining;
+    final remaining = summary?.remaining ?? detail.remaining - returnedTotal;
     final previousBalance = summary?.previousBalance;
     final isCredit = previousBalance != null && previousBalance < 0;
     final accountTotal = (previousBalance ?? 0) + detail.totalAmount;
@@ -51,14 +55,30 @@ class InvoiceTotalsCard extends StatelessWidget {
               value: '${accountTotal.abs().toStringAsFixed(0)} ج.م',
             ),
         ],
+        if (returnedTotal > 0)
+          InvoiceInfoRow(
+            label: 'المرتجع',
+            value: '-${returnedTotal.toStringAsFixed(2)} ج.م',
+          ),
         InvoiceInfoRow(
           label: 'المدفوع الآن',
           value: '${paid.toStringAsFixed(0)} ج.م',
         ),
-        InvoiceInfoRow(
-          label: 'المتبقي على العميل',
-          value: '${(remaining < 0 ? 0 : remaining).toStringAsFixed(0)} ج.م',
-        ),
+        if (laterCollections > 0.005)
+          InvoiceInfoRow(
+            label: 'تحصيلات لاحقة على الفاتورة',
+            value: '${laterCollections.toStringAsFixed(0)} ج.م',
+          ),
+        if (remaining < -0.005)
+          InvoiceInfoRow(
+            label: 'رصيد للعميل (دائن)',
+            value: '${(-remaining).toStringAsFixed(0)} ج.م',
+          )
+        else
+          InvoiceInfoRow(
+            label: 'المتبقي على العميل',
+            value: '${remaining.toStringAsFixed(0)} ج.م',
+          ),
       ],
     );
   }

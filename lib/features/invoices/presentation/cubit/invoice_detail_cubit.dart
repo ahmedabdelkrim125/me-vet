@@ -1,6 +1,6 @@
+import 'package:mivet_app/features/customer_account/data/repositories/sales_returns_repository.dart';
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mivet_app/features/customer_account/data/repositories/payment_breakdown_repository.dart';
 import 'package:mivet_app/features/customer_account/domain/entities/payment_method.dart';
 import 'package:mivet_app/features/invoices/data/invoice_pdf_data_service.dart';
 import 'package:mivet_app/features/invoices/data/invoices_repository.dart';
@@ -12,7 +12,6 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
   final String customerName;
   final double previousBalanceAtView;
   final InvoicesRepository _invoicesRepository;
-  final PaymentBreakdownRepository _paymentBreakdownRepository;
   final InvoicePdfDataService _pdfDataService;
 
   InvoiceDetailCubit({
@@ -20,11 +19,8 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
     required this.customerName,
     this.previousBalanceAtView = 0,
     InvoicesRepository? invoicesRepository,
-    PaymentBreakdownRepository? paymentBreakdownRepository,
     InvoicePdfDataService? pdfDataService,
   })  : _invoicesRepository = invoicesRepository ?? InvoicesRepository.instance,
-        _paymentBreakdownRepository =
-            paymentBreakdownRepository ?? PaymentBreakdownRepository.instance,
         _pdfDataService = pdfDataService ?? InvoicePdfDataService(),
         super(const InvoiceDetailState());
 
@@ -35,12 +31,16 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
       if (isClosed) return;
       final summary = await _resolveAccountSummary(detail.id);
       if (isClosed) return;
+      final returns =
+          await SalesReturnsRepository.instance.getForInvoice(detail.id);
+      if (isClosed) return;
       emit(state.copyWith(
+        returns: returns,
         status: InvoiceDetailStatus.loaded,
         detail: detail,
         accountSummary: summary,
       ));
-      unawaited(_loadOldDebt(detail.id));
+      unawaited(_loadLaterCollections(detail.id));
       unawaited(_loadApplicableCredit(detail));
     } catch (_) {
       if (isClosed) return;
@@ -68,37 +68,35 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
     }
   }
 
-  Future<void> _loadOldDebt(String invoiceId) async {
+  Future<void> _loadLaterCollections(String invoiceId) async {
     try {
-      final lines = await _paymentBreakdownRepository.getForInvoice(invoiceId);
+      final total =
+          await _invoicesRepository.getLaterCollectionsTotal(invoiceId);
       if (isClosed) return;
-      emit(state.copyWith(
-        oldDebtLines: lines.where((line) => !line.isOwnInvoice).toList(),
-      ));
+      emit(state.copyWith(laterCollections: total));
     } catch (_) {}
+  }
+
+  double get paidWithInvoice {
+    final detail = state.detail;
+    if (detail == null) return 0;
+    final paid = state.accountSummary?.totalPaid ?? detail.paidNow;
+    return double.parse(paid.toStringAsFixed(2));
   }
 
   Future<void> setPaidAmount({
     required double newPaid,
-    required PaymentMethod method,
+    required List<PaymentSplitEntry> payments,
   }) async {
     final detail = state.detail;
     if (detail == null) return;
-    final delta = double.parse((newPaid - detail.paidNow).toStringAsFixed(2));
-    if (delta == 0) return;
+    if ((newPaid - paidWithInvoice).abs() < 0.005) return;
     try {
-      if (delta > 0) {
-        await _invoicesRepository.collectAgainstInvoice(
-          invoiceId: detail.id,
-          amount: delta,
-          method: method,
-        );
-      } else {
-        await _invoicesRepository.releaseInvoiceOverpayment(
-          invoiceId: detail.id,
-          newPaid: newPaid,
-        );
-      }
+      await _invoicesRepository.setInvoicePaidAmount(
+        invoiceId: detail.id,
+        newPaid: newPaid,
+        payments: payments,
+      );
     } catch (error) {
       if (!isClosed) emit(state.copyWith(error: error));
       return;
@@ -122,23 +120,6 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
     }
     if (isClosed) return;
     emit(state.copyWith(successMessage: 'تم سداد الفاتورة من رصيد العميل'));
-    await reload();
-  }
-
-  Future<void> releaseOverpayment(double newPaid) async {
-    final detail = state.detail;
-    if (detail == null) return;
-    try {
-      await _invoicesRepository.releaseInvoiceOverpayment(
-        invoiceId: detail.id,
-        newPaid: newPaid,
-      );
-    } catch (error) {
-      if (!isClosed) emit(state.copyWith(error: error));
-      return;
-    }
-    if (isClosed) return;
-    emit(state.copyWith(successMessage: 'تم تعديل المبلغ المدفوع'));
     await reload();
   }
 

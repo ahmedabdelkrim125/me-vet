@@ -91,6 +91,8 @@ class InvoiceAccountSummary {
     required this.totalPaid,
     required this.remaining,
   });
+
+  double get creditBalance => remaining < 0 ? -remaining : 0;
 }
 
 class InvoicesRepository {
@@ -183,15 +185,35 @@ class InvoicesRepository {
     );
   }
 
-  Future<void> releaseInvoiceOverpayment({
+  Future<double> getLaterCollectionsTotal(String invoiceId) async {
+    final rows = await _supabase
+        .from('collections')
+        .select('amount')
+        .eq('invoice_id', invoiceId)
+        .eq('source', 'old_debt_payment');
+    return (rows as List<dynamic>).fold<double>(
+      0,
+      (sum, row) =>
+          sum + ((row as Map<String, dynamic>)['amount'] as num).toDouble(),
+    );
+  }
+
+  Future<void> setInvoicePaidAmount({
     required String invoiceId,
     required double newPaid,
+    required List<PaymentSplitEntry> payments,
   }) async {
+    final isSplit = payments.length > 1;
     await _supabase.rpc(
-      'release_invoice_overpayment',
+      isSplit ? 'set_invoice_paid_amount_split' : 'set_invoice_paid_amount',
       params: {
         'p_invoice_id': invoiceId,
         'p_new_paid': newPaid,
+        if (isSplit)
+          'p_payments': payments.map((p) => p.toRpcJson()).toList()
+        else
+          'p_payment_method':
+              payments.isEmpty ? null : payments.first.method.backendValue,
       },
     );
   }

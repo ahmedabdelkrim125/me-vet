@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
+import 'package:mivet_app/core/widgets/list_skeleton.dart';
 import 'package:mivet_app/features/invoices/presentation/cubit/invoice_detail_cubit.dart';
 import 'package:mivet_app/features/invoices/presentation/cubit/invoice_detail_state.dart';
 import 'package:mivet_app/features/invoices/presentation/widgets/invoice_detail/invoice_detail_actions.dart';
@@ -17,7 +18,10 @@ class InvoiceDetailContent extends StatelessWidget {
     return BlocBuilder<InvoiceDetailCubit, InvoiceDetailState>(
       builder: (context, state) {
         if (state.isLoading) {
-          return const Center(child: CircularProgressIndicator());
+          return const SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: ListSkeleton(),
+          );
         }
         final detail = state.detail;
         if (state.status == InvoiceDetailStatus.failure || detail == null) {
@@ -32,11 +36,11 @@ class InvoiceDetailContent extends StatelessWidget {
         }
         return InvoiceDetailBody(
           detail: detail,
-          oldDebtLines: state.oldDebtLines,
+          laterCollections: state.laterCollections,
           applicableCredit: state.applicableCredit,
+          returns: state.returns,
           accountSummary: state.accountSummary,
           onCollectPayment: () => editInvoicePaidAmount(context),
-          onAdjustOverpayment: () => adjustInvoiceOverpayment(context),
           onApplyCredit: () => applyInvoiceCredit(context),
         );
       },

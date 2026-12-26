@@ -1,3 +1,4 @@
+import 'package:mivet_app/features/customer_account/domain/entities/invoice_return.dart';
 import 'package:mivet_app/features/invoices/data/invoices_repository.dart';
 import 'package:mivet_app/features/invoices/domain/invoice_pdf_builder.dart';
 
@@ -12,12 +13,17 @@ class InvoicePdfDataFactory {
     double fallbackPreviousBalance = 0,
     DateTime? date,
     bool includeItems = true,
+    List<InvoiceReturn> returns = const [],
   }) {
     final previousBalance = summary?.previousBalance ?? fallbackPreviousBalance;
     final paidTotal = summary?.totalPaid ?? detail.paidNow;
-    final accountRemaining =
-        summary?.remaining ?? previousBalance + detail.totalAmount - paidTotal;
+    final accountRemaining = summary?.remaining ??
+        previousBalance +
+            detail.totalAmount -
+            paidTotal -
+            returns.fold<double>(0, (sum, item) => sum + item.total);
     return InvoicePdfData(
+      returns: returns,
       invoiceNumber: detail.code,
       date: date ?? detail.date,
       customerName: customerName,
@@ -38,6 +44,7 @@ class InvoicePdfDataFactory {
       totalDue: detail.totalAmount + previousBalance,
       paidNow: paidTotal,
       remaining: accountRemaining < 0 ? 0 : accountRemaining,
+      creditBalance: accountRemaining < 0 ? -accountRemaining : 0,
     );
   }
 
