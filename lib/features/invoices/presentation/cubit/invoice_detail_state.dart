@@ -1,3 +1,4 @@
+import 'package:mivet_app/features/customer_account/domain/entities/invoice_return.dart';
 import 'package:mivet_app/features/invoices/data/invoices_repository.dart';
 
 enum InvoiceDetailStatus { loading, loaded, failure }
@@ -9,6 +10,7 @@ class InvoiceDetailState {
   final double applicableCredit;
   final InvoiceAccountSummary? accountSummary;
   final String? successMessage;
+  final List<InvoiceReturn> returns;
   final Object? error;
 
   const InvoiceDetailState({
@@ -19,6 +21,7 @@ class InvoiceDetailState {
     this.accountSummary,
     this.successMessage,
     this.error,
+    this.returns = const [],
   });
 
   bool get isLoading => status == InvoiceDetailStatus.loading;
@@ -32,6 +35,7 @@ class InvoiceDetailState {
     InvoiceAccountSummary? accountSummary,
     String? successMessage,
     Object? error,
+    List<InvoiceReturn>? returns,
   }) {
     return InvoiceDetailState(
       status: status ?? this.status,
@@ -41,6 +45,7 @@ class InvoiceDetailState {
       accountSummary: accountSummary ?? this.accountSummary,
       successMessage: successMessage,
       error: error,
+      returns: returns ?? this.returns,
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'package:mivet_app/features/customer_account/domain/entities/invoice_return.dart';
+import 'package:mivet_app/features/customer_account/data/repositories/sales_returns_repository.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/errors/app_exception.dart';
@@ -28,6 +30,7 @@ class CustomerInvoicesCubit extends Cubit<CustomerInvoicesState> {
         _invoicesRepository.getInvoicesForCustomer(customerId),
         _loadPayments(),
         _loadCollectionSources(),
+        SalesReturnsRepository.instance.getForCustomer(customerId),
       ]);
       if (isClosed) return;
       emit(state.copyWith(
@@ -35,6 +38,7 @@ class CustomerInvoicesCubit extends Cubit<CustomerInvoicesState> {
         invoices: results[0] as List<InvoiceRecordModel>,
         payments: results[1] as List<PaymentBreakdown>,
         collectionSources: results[2] as Map<String, String?>,
+        returns: results[3] as List<InvoiceReturn>,
       ));
     } catch (error) {
       if (isClosed) return;

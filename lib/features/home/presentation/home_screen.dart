@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -45,10 +46,13 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: colors.background,
         body: SafeArea(
           child: RefreshIndicator(
-            onRefresh: () => Future.wait([
-              _homeCubit.loadWeeklySummary(forceRefresh: true),
-              _routeController.refresh(),
-            ]),
+            onRefresh: () {
+              CachedHttpClient.instance.clear();
+              return Future.wait([
+                _homeCubit.loadWeeklySummary(forceRefresh: true),
+                _routeController.refresh(),
+              ]);
+            },
             child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(

@@ -1,3 +1,5 @@
+import 'package:mivet_app/features/customer_account/domain/entities/invoice_return.dart';
+import 'package:mivet_app/features/invoices/presentation/widgets/invoice_detail/invoice_returns_card.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -16,6 +18,7 @@ class InvoiceDetailBody extends StatelessWidget {
   final double laterCollections;
   final double applicableCredit;
   final InvoiceAccountSummary? accountSummary;
+  final List<InvoiceReturn> returns;
   final VoidCallback onCollectPayment;
   final VoidCallback onApplyCredit;
 
@@ -25,6 +28,7 @@ class InvoiceDetailBody extends StatelessWidget {
     required this.laterCollections,
     required this.applicableCredit,
     this.accountSummary,
+    this.returns = const [],
     required this.onCollectPayment,
     required this.onApplyCredit,
   });
@@ -66,7 +70,13 @@ class InvoiceDetailBody extends StatelessWidget {
         SizedBox(height: 8.h),
         for (final item in detail.items) InvoiceItemTile(item: item),
         SizedBox(height: 16.h),
+        if (returns.isNotEmpty) ...[
+          InvoiceReturnsCard(returns: returns),
+          SizedBox(height: 16.h),
+        ],
         InvoiceTotalsCard(
+          returnedTotal:
+              returns.fold<double>(0, (sum, item) => sum + item.total),
           detail: detail,
           accountSummary: accountSummary,
           laterCollections: laterCollections,

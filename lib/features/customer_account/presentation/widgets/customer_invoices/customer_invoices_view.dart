@@ -1,3 +1,5 @@
+import 'package:mivet_app/core/widgets/list_skeleton.dart';
+import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
@@ -61,12 +63,9 @@ class CustomerInvoicesView extends StatelessWidget {
   Widget _buildBody(BuildContext context, CustomerInvoicesState state) {
     final colors = context.colors;
     if (state.loading) {
-      return Padding(
-        padding: EdgeInsets.only(top: 60.h),
-        child: const Center(child: CircularProgressIndicator()),
-      );
+      return const ListSkeleton();
     }
-    if (state.visibleInvoices.isEmpty && state.visiblePayments.isEmpty) {
+    if (state.groups.isEmpty) {
       return Padding(
         padding: EdgeInsets.only(top: 60.h),
         child: Center(
@@ -112,7 +111,10 @@ class CustomerInvoicesView extends StatelessWidget {
         ),
         body: SafeArea(
           child: RefreshIndicator(
-            onRefresh: cubit.load,
+            onRefresh: () {
+              CachedHttpClient.instance.clear();
+              return cubit.load();
+            },
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 30.h),

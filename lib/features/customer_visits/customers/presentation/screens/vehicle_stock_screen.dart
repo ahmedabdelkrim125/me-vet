@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/di/service_locator.dart';
@@ -89,6 +90,7 @@ class _VehicleStockViewState extends State<_VehicleStockView>
   }
 
   Future<void> _refresh() {
+    CachedHttpClient.instance.clear();
     return Future.wait([
       context.read<VehicleStockCubit>().refresh(),
       _loadCatalog(),

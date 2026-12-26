@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -115,7 +116,10 @@ class _AdminCustomersScreenState extends State<AdminCustomersScreen> {
                         ),
                       )
                     : RefreshIndicator(
-                        onRefresh: _load,
+                        onRefresh: () {
+                          CachedHttpClient.instance.clear();
+                          return _load();
+                        },
                         child: ListView.builder(
                           padding: EdgeInsets.symmetric(horizontal: 14.w),
                           itemCount: customers.length,

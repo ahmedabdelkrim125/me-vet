@@ -1,3 +1,4 @@
+import 'package:mivet_app/features/customer_account/data/repositories/sales_returns_repository.dart';
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/features/customer_account/domain/entities/payment_method.dart';
@@ -30,7 +31,11 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
       if (isClosed) return;
       final summary = await _resolveAccountSummary(detail.id);
       if (isClosed) return;
+      final returns =
+          await SalesReturnsRepository.instance.getForInvoice(detail.id);
+      if (isClosed) return;
       emit(state.copyWith(
+        returns: returns,
         status: InvoiceDetailStatus.loaded,
         detail: detail,
         accountSummary: summary,
@@ -81,7 +86,7 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
 
   Future<void> setPaidAmount({
     required double newPaid,
-    required PaymentMethod method,
+    required List<PaymentSplitEntry> payments,
   }) async {
     final detail = state.detail;
     if (detail == null) return;
@@ -90,7 +95,7 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
       await _invoicesRepository.setInvoicePaidAmount(
         invoiceId: detail.id,
         newPaid: newPaid,
-        method: method,
+        payments: payments,
       );
     } catch (error) {
       if (!isClosed) emit(state.copyWith(error: error));

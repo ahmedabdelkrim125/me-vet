@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/di/service_locator.dart';
@@ -80,8 +81,10 @@ class _CustomerAccountView extends StatelessWidget {
                 _Header(customerName: state.customerName),
                 Expanded(
                   child: RefreshIndicator(
-                    onRefresh: () =>
-                        context.read<CustomerAccountCubit>().refresh(),
+                    onRefresh: () {
+                      CachedHttpClient.instance.clear();
+                      return context.read<CustomerAccountCubit>().refresh();
+                    },
                     child: ListView(
                       padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 30.h),
                       children: [

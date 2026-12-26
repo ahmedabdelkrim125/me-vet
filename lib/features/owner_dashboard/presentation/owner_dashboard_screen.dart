@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
@@ -169,7 +170,10 @@ class _OwnerDashboardView extends StatelessWidget {
           }
 
           return RefreshIndicator(
-            onRefresh: () => context.read<OwnerDashboardCubit>().loadReps(),
+            onRefresh: () {
+              CachedHttpClient.instance.clear();
+              return context.read<OwnerDashboardCubit>().loadReps();
+            },
             child: Center(
               child: ConstrainedBox(
                 constraints: BoxConstraints(

@@ -1,3 +1,4 @@
+import 'package:mivet_app/features/customer_account/domain/entities/invoice_return.dart';
 import 'package:mivet_app/core/utils/months_before.dart';
 import 'package:mivet_app/features/customer_account/domain/entities/payment_breakdown.dart';
 import 'package:mivet_app/features/customer_account/presentation/models/statement_entry.dart';
@@ -11,6 +12,7 @@ class CustomerInvoicesState {
   final List<InvoiceRecordModel> invoices;
   final List<PaymentBreakdown> payments;
   final Map<String, String?> collectionSources;
+  final List<InvoiceReturn> returns;
   final Object? error;
 
   const CustomerInvoicesState({
@@ -19,6 +21,7 @@ class CustomerInvoicesState {
     this.invoices = const [],
     this.payments = const [],
     this.collectionSources = const {},
+    this.returns = const [],
     this.error,
   });
 
@@ -40,6 +43,12 @@ class CustomerInvoicesState {
     }).toList();
   }
 
+  List<InvoiceReturn> get visibleReturns {
+    if (showAll) return returns;
+    final since = _since;
+    return returns.where((item) => !item.date.isBefore(since)).toList();
+  }
+
   Map<String, double> get oldDebtByInvoiceCode {
     final map = <String, double>{};
     for (final payment in payments) {
@@ -52,8 +61,11 @@ class CustomerInvoicesState {
     return map;
   }
 
-  Map<String, List<StatementEntry>> get groups =>
-      groupStatementByMonth(visibleInvoices, visiblePayments);
+  Map<String, List<StatementEntry>> get groups => groupStatementByMonth(
+        visibleInvoices,
+        visiblePayments,
+        visibleReturns,
+      );
 
   CustomerInvoicesState copyWith({
     bool? loading,
@@ -61,6 +73,7 @@ class CustomerInvoicesState {
     List<InvoiceRecordModel>? invoices,
     List<PaymentBreakdown>? payments,
     Map<String, String?>? collectionSources,
+    List<InvoiceReturn>? returns,
     Object? error,
   }) {
     return CustomerInvoicesState(
@@ -69,6 +82,7 @@ class CustomerInvoicesState {
       invoices: invoices ?? this.invoices,
       payments: payments ?? this.payments,
       collectionSources: collectionSources ?? this.collectionSources,
+      returns: returns ?? this.returns,
       error: error,
     );
   }

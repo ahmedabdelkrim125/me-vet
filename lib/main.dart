@@ -9,6 +9,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/di/service_locator.dart';
 import 'core/monitoring/error_reporter.dart';
+import 'core/network/cached_http_client.dart';
 import 'core/notifications/push_notification_service.dart';
 import 'core/storage/secure_local_storage.dart';
 import 'core/theme/theme_controller.dart';
@@ -44,6 +45,7 @@ Future<void> _bootstrap() async {
   await ThemeController.instance.initialize();
 
   await Supabase.initialize(
+    httpClient: CachedHttpClient.instance,
     url: dotenv.env['SUPABASE_URL'] ?? '',
     publishableKey: dotenv.env['SUPABASE_PUBLISHABLE_KEY'] ?? '',
     authOptions: FlutterAuthClientOptions(
@@ -58,6 +60,10 @@ Future<void> _bootstrap() async {
         '[Auth] event=${state.event.name}'
         '${state.signOutReason != null ? ' reason=${state.signOutReason!.name}' : ''}',
       );
+      if (state.event == AuthChangeEvent.signedIn ||
+          state.event == AuthChangeEvent.signedOut) {
+        CachedHttpClient.instance.clear();
+      }
       ErrorReporter.setUser(state.session?.user.id);
     },
     onError: (Object error) {

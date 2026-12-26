@@ -1,3 +1,4 @@
+import 'package:mivet_app/features/customer_account/presentation/widgets/customer_invoices/return_statement_row.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
 import 'package:mivet_app/core/theme/app_text_styles.dart';
@@ -28,6 +29,13 @@ class StatementGroups extends StatelessWidget {
     final sources = state.collectionSources;
 
     Widget buildEntry(StatementEntry entry) {
+      final salesReturn = entry.salesReturn;
+      if (salesReturn != null) {
+        return ReturnStatementRow(
+          salesReturn: salesReturn,
+          onTap: () => onOpenInvoice(salesReturn.invoiceCode),
+        );
+      }
       final invoice = entry.invoice;
       if (invoice == null) {
         final payment = entry.payment!;

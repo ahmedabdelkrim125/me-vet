@@ -42,7 +42,10 @@ Future<void> editInvoicePaidAmount(BuildContext context) async {
     ),
   );
   if (input == null || !context.mounted) return;
-  await cubit.setPaidAmount(newPaid: input.amount, method: input.method);
+  await cubit.setPaidAmount(
+    newPaid: input.amount,
+    payments: input.payments,
+  );
 }
 
 Future<void> applyInvoiceCredit(BuildContext context) async {

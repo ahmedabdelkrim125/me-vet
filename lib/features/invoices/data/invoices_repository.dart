@@ -201,14 +201,19 @@ class InvoicesRepository {
   Future<void> setInvoicePaidAmount({
     required String invoiceId,
     required double newPaid,
-    required PaymentMethod method,
+    required List<PaymentSplitEntry> payments,
   }) async {
+    final isSplit = payments.length > 1;
     await _supabase.rpc(
-      'set_invoice_paid_amount',
+      isSplit ? 'set_invoice_paid_amount_split' : 'set_invoice_paid_amount',
       params: {
         'p_invoice_id': invoiceId,
         'p_new_paid': newPaid,
-        'p_payment_method': method.backendValue,
+        if (isSplit)
+          'p_payments': payments.map((p) => p.toRpcJson()).toList()
+        else
+          'p_payment_method':
+              payments.isEmpty ? null : payments.first.method.backendValue,
       },
     );
   }

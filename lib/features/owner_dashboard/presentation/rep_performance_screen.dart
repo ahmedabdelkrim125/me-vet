@@ -1,3 +1,4 @@
+import 'package:mivet_app/core/network/cached_http_client.dart';
 import 'package:flutter/material.dart';
 import 'package:mivet_app/core/errors/app_toast.dart';
 import 'package:mivet_app/core/theme/app_color_scheme_extension.dart';
@@ -70,7 +71,10 @@ class _RepPerformanceScreenState extends State<RepPerformanceScreen> {
                   ),
                 )
               : RefreshIndicator(
-                  onRefresh: _load,
+                  onRefresh: () {
+                    CachedHttpClient.instance.clear();
+                    return _load();
+                  },
                   child: ListView(
                     padding: EdgeInsets.all(16.w),
                     children: [
